@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+
+export const SITE_NAME = "TurbinX";
+export const DEFAULT_SITE_URL = "https://www.turbinx.com";
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+).replace(/\/+$/, "");
+
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+export const BING_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || "";
+
+export const DEFAULT_OG_IMAGE = "/opengraph-image.png";
+
+export const ROOT_DESCRIPTION =
+  "Precision gas turbine, compressor, automation, valve, instrumentation, and industrial spare parts quoted to exact OEM part number with worldwide export coordination.";
+
+export const ROOT_KEYWORDS = [
+  "gas turbine spare parts",
+  "industrial spare parts",
+  "GE gas turbine parts",
+  "LM2500 parts",
+  "Bently Nevada 3500",
+  "Woodward actuators",
+  "ABB automation spares",
+  "Turbine MRO supply",
+  "TurbinX",
+];
+
+interface PageMetadataOptions {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  authors?: string[];
+  noIndex?: boolean;
+  absoluteTitle?: boolean;
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  image,
+  type = "website",
+  publishedTime,
+  authors,
+  noIndex = false,
+  absoluteTitle = false,
+}: PageMetadataOptions): Metadata {
+  const fullTitle =
+    absoluteTitle || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const ogImage = image || DEFAULT_OG_IMAGE;
+
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: path,
+      siteName: SITE_NAME,
+      locale: "en_US",
+      type,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && authors ? { authors } : {}),
+      images: [
+        {
+          url: ogImage,
+          alt: fullTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImage],
+    },
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
+  };
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F6B4E" />
+      <stop offset="100%" stop-color="#063A29" />
+    </linearGradient>
+    <linearGradient id="metal" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+  <path d="M10 11H54L50.5 17.5H35.5V24L32 27.8L28.5 24V17.5H13.5L10 11Z" fill="url(#metal)" />
+  <path d="M15.5 20H22.5L30.7 28.5L27.2 32.2L15.5 20Z" fill="url(#metal)" />
+  <path d="M36.8 34.8L48.5 47H41.5L33.3 38.5L36.8 34.8Z" fill="url(#metal)" />
+  <path d="M15.5 47L41.5 20H48.5L22.5 47H15.5Z" fill="url(#metal)" />
+  <path d="M32 39.8L35.8 44V51.2H34.2V54.2H29.8V51.2H28.2V44L32 39.8Z" fill="url(#metal)" />
+</svg>

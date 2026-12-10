@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-navy: #0A192F;
+  --bg-footer: #07162B;
+  --brand-emerald: #0F6B4E;
+  --brand-emerald-dark: #0B533C;
+  --brand-emerald-soft: #E6F4EF;
+  --text-heading: #0F172A;
+  --text-body: #475569;
+  --text-muted: #64748B;
+  --border-subtle: #E2E8F0;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface-subtle: var(--bg-subtle);
+  --color-navy: var(--bg-navy);
+  --color-footer: var(--bg-footer);
+  --color-brand: var(--brand-emerald);
+  --color-brand-dark: var(--brand-emerald-dark);
+  --color-brand-soft: var(--brand-emerald-soft);
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-heading);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes brand-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-brand-marquee {
+  animation: brand-marquee 42s linear infinite;
+}
+
+.group\/marquee:hover .animate-brand-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-brand-marquee {
+    animation: none;
+  }
+}
