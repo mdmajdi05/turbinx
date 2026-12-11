@@ -55,22 +55,22 @@ export const PRODUCTS_EDITORIAL_FAQ: CatalogEditorialFaqData = {
     {
       question: "How do I request a quote for a listed or unlisted part number?",
       answer:
-        "Click Request a Quote on any product card to open its specification page, or submit your part number, OEM name, quantity, and business email directly through our Quick RFQ desk.",
+        "You can request a quotation directly on TurbinX by selecting Request a Quote on any product page or submitting your OEM part number, quantity, and business email through the Quick RFQ form or sales@turbinx.com.",
     },
     {
       question: "Can you supply parts not currently displayed in the online list?",
       answer:
-        "Yes. Our catalogue displays verified sample references across 9 systems and 33 OEMs. If you require another gas turbine, compressor, control module, or MRO part number, send the MPN or drawing to sales@turbinx.com.",
+        "Yes, TurbinX sources beyond the 58 sample references displayed online across all 9 industrial system categories and 33 OEMs—simply send any unlisted gas turbine, compressor, valve, or control part number to sales@turbinx.com.",
     },
     {
       question: "What condition options are available on quotation?",
       answer:
-        "Depending on OEM stock and plant maintenance requirements, TurbinX quotes New OEM, Qualified Aftermarket, or Overhauled/Refurbished hardware with condition details disclosed prior to purchase.",
+        "TurbinX quotes New OEM, Qualified Aftermarket, and Overhauled or Tested Surplus hardware depending on lifecycle availability and plant outage requirements, with exact condition and traceability scope stated before purchase.",
     },
     {
       question: "How do you prevent incompatible part revisions?",
       answer:
-        "Compatibility in rotating machinery depends on frame, stage, and revision code. Our team cross-checks part numbers against technical references before issuing a formal quote.",
+        "Every RFQ submitted to TurbinX is cross-checked by OEM part number, equipment frame, stage, and revision code before quotation to prevent fitment mismatches on installed rotating machinery.",
     },
   ],
 };
@@ -314,22 +314,22 @@ export const ABOUT_EDITORIAL_FAQ: CatalogEditorialFaqData = {
     {
       question: "Why does TurbinX use a Request a Quote model instead of direct checkout?",
       answer:
-        "Critical gas turbine, compressor, and control spares require confirmation of drawing revision, frame compatibility, supply condition, certification scope, and export lead time before commercial commitment.",
+        "TurbinX uses a quotation-only B2B workflow because gas turbine, compressor, and legacy control spares require verified drawing revision, frame compatibility, condition grading, certification scope, and export lead time prior to purchase commitment.",
     },
     {
       question: "Which industries and operators does TurbinX support?",
       answer:
-        "We support utility power generation plants, oil and gas compressor stations, petrochemical processors, heavy industrial OEMs, and aviation MRO teams worldwide.",
+        "TurbinX supplies utility power generation plants, oil and gas compressor stations, petrochemical processors, heavy industrial OEMs, and aviation MRO teams globally with traceable spare parts.",
     },
     {
       question: "Can TurbinX source hard-to-find or legacy Speedtronic and 3500 modules?",
       answer:
-        "Yes. We maintain sourcing channels for obsolete control electronics, turbine I/O cards, and instrumentation alongside coordination for repair and functional testing.",
+        "Yes, TurbinX actively sources obsolete control electronics, turbine I/O cards, and vibration monitors—including GE Speedtronic Mark V/VI, Bently Nevada 3500, and ABB Symphony Plus hardware—alongside repair coordination.",
     },
     {
       question: "What documentation accompanies TurbinX export shipments?",
       answer:
-        "Shipments are prepared with itemized commercial invoices, packing lists, certificates of conformity or material inspection documentation, and destination-specific export paperwork.",
+        "Every TurbinX export shipment is accompanied by itemized commercial invoices, packing manifests, certificates of conformity or material inspection records, and destination-compliant export paperwork.",
     },
   ],
 };

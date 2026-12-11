@@ -26,10 +26,27 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
+    alternateName: "TurbinX Industrial Parts & Engineering Supply",
     url: SITE_URL,
     email: SITE_INFO.email,
+    slogan:
+      "Precision Gas Turbine & Aircraft Spare Parts, Quoted to Specification",
     description:
-      "Industrial gas turbine, compressor, valve, automation control, instrumentation, and commercial MRO spare parts supplier.",
+      "TurbinX is a global B2B industrial spare parts supplier for gas turbines, compressors, control valves, automation electronics, instrumentation, and aviation MRO assemblies, operating strictly on engineering-verified Request for Quotation (RFQ) workflows.",
+    areaServed: "Worldwide",
+    publishingPrinciples: toAbsoluteUrl("/about"),
+    knowsAbout: [
+      "Gas Turbine Spare Parts",
+      "Hot Gas Path Components",
+      "GE Frame 6B and 7EA Spares",
+      "LM2500 Aeroderivative Turbine Parts",
+      "GE Speedtronic Mark V and Mark VI Controls",
+      "Bently Nevada 3500 Vibration Monitoring",
+      "Industrial Air Compressors and Dosing Pumps",
+      "Control Valves and Electro-Hydraulic Actuators",
+      "Legacy PLC and DCS Control Obsolescence",
+      "Aviation MRO Spare Parts Procurement",
+    ],
     logo: {
       "@type": "ImageObject",
       url: LOGO_URL,
@@ -52,6 +69,11 @@ export function buildOrganizationSchema(): Record<string, unknown> {
       areaServed: "Worldwide",
       availableLanguage: ["English"],
     },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "TurbinX Industrial & Gas Turbine Spare Parts Catalogue (RFQ)",
+      url: toAbsoluteUrl("/products"),
+    },
   };
 }
 
@@ -64,6 +86,8 @@ export function buildWebSiteSchema(): Record<string, unknown> {
     name: SITE_NAME,
     description: SITE_INFO.tagline,
     publisher: { "@id": ORG_ID },
+    copyrightHolder: { "@id": ORG_ID },
+    about: { "@id": ORG_ID },
     inLanguage: "en-US",
     potentialAction: {
       "@type": "SearchAction",
@@ -127,7 +151,13 @@ export function buildCollectionPageSchema({
     url: pageUrl,
     name,
     description,
+    inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1"],
+    },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: items.length,
@@ -160,7 +190,24 @@ export function buildBlogPostingSchema(
     },
     headline: post.title,
     description: post.excerpt,
+    abstract: `${post.excerpt} Key takeaways: ${post.keyTakeaways.join(" ")}`,
     articleSection: post.category,
+    inLanguage: "en-US",
+    keywords: [post.category, ...post.referencedMpns.map((m) => m.label)],
+    about: [
+      { "@type": "Thing", name: post.category },
+      ...post.referencedMpns.map((m) => ({
+        "@type": "Thing",
+        name: m.label,
+        url: toAbsoluteUrl(
+          m.productSlug ? `/products/${m.productSlug}` : `/category/${m.categorySlug}`,
+        ),
+      })),
+    ],
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "header p"],
+    },
     image: [toAbsoluteUrl(post.image)],
     datePublished: isoDate,
     dateModified: isoDate,
@@ -203,9 +250,15 @@ export function buildAboutPageSchema(description: string): Record<string, unknow
     url: pageUrl,
     name: `About ${SITE_NAME}`,
     description,
+    inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
     about: { "@id": ORG_ID },
     mainEntity: { "@id": ORG_ID },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1"],
+    },
   };
 }
 
@@ -218,7 +271,9 @@ export function buildContactPageSchema(description: string): Record<string, unkn
     url: pageUrl,
     name: `${SITE_NAME} Technical RFQ Desk & Contact`,
     description,
+    inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
     mainEntity: { "@id": ORG_ID },
     potentialAction: {
       "@type": "CommunicateAction",
@@ -247,6 +302,8 @@ export function buildProductSchema(
     category: `${product.category} > ${product.subcategory}`,
     image: [toAbsoluteUrl(product.image)],
     url: productUrl,
+    inLanguage: "en-US",
+    isPartOf: { "@id": WEBSITE_ID },
     itemCondition: mapSchemaItemCondition(product.condition),
     brand: {
       "@type": "Brand",

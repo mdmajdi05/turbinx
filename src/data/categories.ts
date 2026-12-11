@@ -20,7 +20,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "turbine",
     title: "Turbine Parts",
     description:
-      "Gas turbine components, engine assemblies, bearings, fasteners and hot gas path spares.",
+      "Quote-verified gas turbine components, engine assemblies, aft thrust bearings, high-nickel fasteners, and hot gas path spares for GE, Pratt & Whitney, and Siemens frames.",
     subcategories: [
       "Gas Turbine Components",
       "Engine Assemblies",
@@ -39,7 +39,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "compressor",
     title: "Compressors & Pumps",
     description:
-      "Air compressors, dosing pumps, progressing cavity pumps, impellers and overhaul spares.",
+      "Industrial air compressors, chemical dosing pumps, progressing cavity units, and overhaul kits from Atlas Copco, Milton Roy, ITT Goulds, and Allweiler.",
     subcategories: ["Air Compressors", "Pumps"],
     featuredBrands: ["Atlas Copco", "Milton Roy", "ITT Goulds", "Allweiler", "Zenith Pumps"],
     image: "/images/sourcing-turbine-rotor.webp",
@@ -52,7 +52,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "valve",
     title: "Valves & Actuators",
     description:
-      "Control valves, ball valves, butterfly valves, solenoid valves, relief valves, positioners and actuators.",
+      "Precision process control valves, ball valves, relief devices, pneumatic positioners, and Woodward electro-hydraulic actuators verified by frame and pressure class.",
     subcategories: [
       "Control Valves",
       "Ball Valves",
@@ -73,7 +73,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "automation",
     title: "Automation & Controls",
     description:
-      "PLCs, I/O modules, drives, power supplies, relays, monitoring systems, HMIs and networking.",
+      "Active and legacy PLCs, analog/RTD I/O boards, industrial UPS cards, and Bently Nevada monitoring modules for GE Fanuc, ABB Symphony Plus, and Allen-Bradley.",
     subcategories: [
       "PLCs & Controllers",
       "I/O Modules & Boards",
@@ -96,7 +96,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "instrumentation",
     title: "Instrumentation",
     description:
-      "Sensors, probes, transmitters, gauges, switches, flow measurement, analysers and flame detection.",
+      "High-accuracy speed probes, proximity sensors, conductivity analysers, pressure switches, and UV/IR flame scanners matched to plant calibration specs.",
     subcategories: [
       "Sensors & Probes",
       "Transmitters",
@@ -118,7 +118,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "motor",
     title: "Electrical & Motors",
     description:
-      "Industrial AC/DC motors, drive units, motor protection circuit breakers and power assemblies.",
+      "Severe-duty AC/DC industrial motors, ABB drive modules, motor protection circuit breakers, and panel power hardware quoted by frame and voltage rating.",
     subcategories: ["Motors"],
     featuredBrands: ["ABB", "Baldor", "Chint", "GE", "Siemens"],
     image: "/images/division-aircraft-mro.webp",
@@ -131,7 +131,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "mechanical",
     title: "Mechanical Power Transmission",
     description:
-      "Gearboxes & gear units, bearings, couplings, shafts and mechanical transmission spares.",
+      "Heavy-duty Flender accessory gearboxes, precision roller bearings, couplings, and AI-Tek shaft locknuts inspected for clearance and lubrication fitment.",
     subcategories: ["Gearboxes & Gear Units", "Bearings", "Couplings", "Shafts", "General Parts"],
     featuredBrands: ["Flender", "AI-Tek", "GE", "Woodward"],
     image: "/images/cat-mechanical-transmission.webp",
@@ -144,7 +144,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "filter",
     title: "Seals, Filters & Consumables",
     description:
-      "Compressor filters, intake elements, gaskets, O-rings and maintenance filtration consumables.",
+      "Genuine AAF and Atlas Copco turbine air intake elements, compressor oil filters, gaskets, and elastomer seals staged for scheduled plant overhauls.",
     subcategories: ["Filters & Elements"],
     featuredBrands: ["AAF", "Atlas Copco", "GE", "Flender"],
     image: "/images/cat-seals-filters.webp",
@@ -157,7 +157,7 @@ const RAW_CATEGORIES: Omit<ProductCategoryItem, "partsCountLabel">[] = [
     icon: "piping",
     title: "Piping & Fittings",
     description:
-      "Fittings & adapters, bulkhead unions, tees, connectors, tubing and medium-pressure hoses.",
+      "316 stainless steel Swagelok tube-to-pipe adapters, Panametrics bulkhead unions, tees, and Aerodyne medium-pressure fluid hoses for instrumentation lines.",
     subcategories: ["Fittings & Adapters", "Tees & Connectors", "Tubing", "General Parts"],
     featuredBrands: ["Swagelok", "Panametrics", "Aerodyne Controls", "GE"],
     image: "/images/cat-piping-fittings.webp",

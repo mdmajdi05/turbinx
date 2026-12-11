@@ -64,7 +64,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
     ],
     sections: [
       {
-        heading: "Why Frame & Drawing Revision Alignment Matters",
+        heading: "Why Does Frame & Drawing Revision Alignment Matter in HGPI Planning?",
         paragraphs: [
           "During a Hot Gas Path Inspection (HGPI) on heavy-duty GE Frame 6B or Frame 7EA gas turbines, disassembly windows are measured in days. Discovering a mismatched transition seal, shroud segment, or self-locking nut once the upper casing is lifted introduces immediate schedule risk.",
           "Before submitting a bill of materials to purchasing, site reliability engineers should cross-check part numbers such as G61B06 or LIST-1 against current as-built unit drawings rather than relying solely on legacy maintenance logs.",
@@ -76,7 +76,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
         ],
       },
       {
-        heading: "Preventing Small-Hardware Bottlenecks",
+        heading: "How Do You Prevent Small-Hardware Bottlenecks During Outages?",
         paragraphs: [
           "Major turbine stages receive most of the procurement spotlight, yet turnaround schedules are frequently delayed by high-nickel fasteners like 114A7073P006 self-locking nuts or combustor ignition assemblies such as 354A1513P131 spark plug leads.",
           "Consolidating capital parts alongside fasteners, gaskets, and electrical leads into a single verified export package reduces customs friction and ensures parts arrive together ahead of crane mobilization.",
@@ -112,14 +112,14 @@ export const BLOG_POSTS: BlogPostItem[] = [
     ],
     sections: [
       {
-        heading: "Managing End-of-Lifecycle Control Cabinets",
+        heading: "How Can Plants Support End-of-Lifecycle Turbine Control Cabinets?",
         paragraphs: [
           "Power stations and petrochemical facilities routinely operate reliable turbines controlled by mature platforms including GE Speedtronic Mark V/VI, ABB Symphony Plus (BRC410 / 3BSE031151R1), GE Fanuc Field Control (IC670ALG621), and Allen-Bradley SLC 500 hardware (1746-FI04V).",
           "Because full DCS migrations require major capital shutdowns, keeping cold spares on-site for high-criticality I/O cards, power supplies, and Bently Nevada 3500 monitoring modules remains essential.",
         ],
       },
       {
-        heading: "Traceability Standards for Electronic Spares",
+        heading: "What Traceability Standards Apply to Electronic Control Spares?",
         paragraphs: [
           "Unlike mechanical castings, electronic boards are vulnerable to improper storage, ESD damage, and unverified refurbishment. Always confirm anti-static packaging, serial number matching, and clear condition disclosure (New OEM Surplus vs. Overhauled/Tested) before issuing a PO.",
         ],
@@ -192,7 +192,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
     ],
     sections: [
       {
-        heading: "Why Condition Transparency Matters",
+        heading: "Why Does Condition Transparency Matter When Sourcing Turbine Spares?",
         paragraphs: [
           "Automated e-commerce checkouts fail industrial maintenance teams because two parts sharing the same OEM number can vary drastically in condition, certification scope, and lead time.",
           "At TurbinX, every quote specifies whether the quoted hardware is New OEM, Qualified Aftermarket, or Overhauled/Refurbished—empowering reliability engineers to choose the exact risk and budget balance required for their asset.",
@@ -219,7 +219,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
     imageAlt:
       "Precision mechanical gears, bearings, and transmission shaft assemblies",
     referencedMpns: [
-      { label: "Flender AA51DA", productSlug: "flender-aa51da", categorySlug: "mechanical-power-transmission" },
+      { label: "Flender AA51DA", productSlug: "flender-aa51da", categorySlug: "mechanical-transmission-bearings" },
       { label: "Atlas Copco 1616543900", productSlug: "atlas-copco-1616543900", categorySlug: "compressor-parts" },
       { label: "Milton Roy GM0120PQ1MNN", productSlug: "milton-roy-gm0120pq1mnn", categorySlug: "compressor-parts" },
     ],

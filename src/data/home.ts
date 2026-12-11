@@ -286,37 +286,37 @@ export const PROCUREMENT_FAQS: FaqItem[] = [
     id: "quote-info",
     question: "What information should I send to get an accurate quote?",
     answer:
-      "Please share the OEM name, equipment model, turbine frame and stage (if applicable), exact part number or drawing revision, preferred condition (new OEM, aftermarket, or refurbished), and required quantity.",
+      "To receive an accurate quotation from TurbinX, send the OEM manufacturer name, exact part number or drawing revision, equipment model or turbine frame/stage, preferred supply condition (New OEM, Qualified Aftermarket, or Overhauled), and required quantity to our Quick RFQ desk or sales@turbinx.com.",
   },
   {
     id: "oem-aftermarket",
     question: "Do you supply both OEM and aftermarket spare parts?",
     answer:
-      "Yes. Depending on availability and project requirements, TurbinX can quote genuine OEM parts as well as qualified aftermarket or refurbished alternatives, with traceability documentation confirmed prior to order.",
+      "Yes, TurbinX supplies both genuine OEM spare parts and qualified aftermarket or overhauled alternatives depending on machine criticality and outage lead time, with full condition grading and traceability confirmed in writing before order.",
   },
   {
     id: "obsolete-controls",
     question: "Can you source obsolete control cards and legacy automation hardware?",
     answer:
-      "Yes. We support legacy control and monitoring platforms including GE Speedtronic Mark V/VI, Bently Nevada 3500, Woodward governors, Allen-Bradley, and ABB systems, alongside component repair coordination.",
+      "Yes, TurbinX sources legacy and end-of-life turbine automation hardware including GE Speedtronic Mark V/VI boards, Bently Nevada 3500 vibration racks, Woodward EG10P actuators, Allen-Bradley SLC 500 I/O, and ABB Symphony Plus modules, plus workshop repair coordination.",
   },
   {
     id: "turbine-sections",
     question: "Which gas turbine sections and part categories do you cover?",
     answer:
-      "We cover compressor blades and casings, combustion liners and transition pieces, hot gas path nozzles, buckets, shrouds, valves, actuators, sensors, bearings, couplings, seals, and filtration consumables.",
+      "TurbinX covers heavy-duty and aeroderivative gas turbine sections plus auxiliary plant systems across 9 categories: Turbine Parts, Compressors & Pumps, Valves & Actuators, Automation & Controls, Instrumentation, Electrical & Motors, Mechanical Power Transmission, Seals & Filters, and Piping & Fittings.",
   },
   {
     id: "international-shipping",
     question: "Can parts be shipped internationally with export documentation?",
     answer:
-      "Yes. TurbinX coordinates worldwide freight, commercial invoices, packing lists, certificates of conformity, and export compliance documentation tailored to your destination.",
+      "Yes, TurbinX coordinates worldwide air and sea freight for urgent breakdown and planned outage spares complete with itemized commercial invoices, packing lists, certificates of conformity, and destination export paperwork.",
   },
   {
     id: "matching-parts",
     question: "How do you ensure a spare part matches my exact machine?",
     answer:
-      "Compatibility depends on OEM, frame, stage, drawing number, and engineering revision. Our team reviews every part reference against technical specifications before issuing a final commercial quotation.",
+      "Our sourcing specialists verify every inquiry by OEM part number, equipment nameplate, turbine frame and stage, engineering revision, and electrical or pressure class before issuing a formal commercial quotation.",
   },
 ];
 

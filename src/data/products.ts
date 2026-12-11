@@ -121,7 +121,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-mechanical-transmission.webp",
     imageAlt: "GE 112E1675G001 aft thrust bearing",
     summary:
-      "GE 112E1675G001 aft unloaded thrust bearing for industrial and gas turbine applications.",
+      "GE 112E1675G001 unloaded aft thrust bearing for industrial gas turbine rotor axial load support, supplied under TurbinX quotation with dimensional and traceability verification.",
   },
   {
     id: "ge-list-1",
@@ -349,7 +349,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-valves-actuators.webp",
     imageAlt: "Metso 250517 actuator spare kit",
     summary:
-      "Metso 250517 actuator overhaul and seal spare kit catalogued under Valves & Actuators.",
+      "Metso 250517 OEM actuator overhaul and elastomer seal kit for industrial control valve servicing, verified by actuator series and pressure rating prior to quotation.",
   },
   {
     id: "qualitrol-lprd00-00042960",
@@ -365,7 +365,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-valves-actuators.webp",
     imageAlt: "Qualitrol LPRD00-00042960 pressure relief device",
     summary:
-      "Qualitrol LPRD00-00042960 large pressure relief device for transformer and turbine protection.",
+      "Qualitrol LPRD00-00042960 large pressure relief device engineered for power transformer and turbine auxiliary oil/pressure protection, quoted with factory calibration specs.",
   },
   {
     id: "jamesbury-am150fd",
@@ -463,7 +463,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-automation-controls.webp",
     imageAlt: "Allen-Bradley 1746-FI04V SLC analog combination module",
     summary:
-      "Allen-Bradley 1746-FI04V SLC 500 analog combination module for industrial PLC racks.",
+      "Allen-Bradley 1746-FI04V SLC 500 analog combination I/O module for legacy turbine auxiliary PLC racks, supplied tested with serial verification and revision matching.",
   },
   {
     id: "allen-bradley-1769-if8",
@@ -495,7 +495,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-instrumentation.webp",
     imageAlt: "Bently Nevada 3500 machinery monitoring system",
     summary:
-      "Bently Nevada 3500 machinery protection and vibration monitoring system hardware.",
+      "Bently Nevada 3500 machinery protection and continuous vibration monitoring rack hardware for gas turbines and compressors, verified by module option code on quote.",
   },
   {
     id: "bently-nevada-1900-65a",
@@ -511,7 +511,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-instrumentation.webp",
     imageAlt: "Bently Nevada 1900/65A monitor",
     summary:
-      "Bently Nevada 1900/65A-O1-O1-O3-000 general-purpose equipment vibration monitor.",
+      "Bently Nevada 1900/65A-O1-O1-O3-000 general-purpose rotating equipment vibration and temperature monitor for pumps, fans, and motors, quoted to exact option string.",
   },
   {
     id: "honeywell-16ch-ai",
@@ -527,7 +527,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-automation-controls.webp",
     imageAlt: "Honeywell 16-channel analogue input module",
     summary:
-      "Honeywell 16-channel analogue input module for process control and DCS systems.",
+      "Honeywell 16-channel analogue input I/O module for distributed process control (DCS) and plant monitoring cabinets, verified against rack hardware revision.",
   },
   {
     id: "ametek-05sla",
@@ -591,7 +591,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-automation-controls.webp",
     imageAlt: "Fanuc HE693THM809-C control module",
     summary:
-      "Fanuc HE693THM809-C thermocouple input module under Automation & Controls.",
+      "Fanuc HE693THM809-C high-density thermocouple input module for Series 90-30 PLC control cabinets, supplied tested and verified by firmware revision prior to shipping.",
   },
   {
     id: "chint-js14p",
@@ -607,7 +607,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-automation-controls.webp",
     imageAlt: "Chint JS14P timer relay",
     summary:
-      "Chint JS14P digital industrial timer relay for auxiliary control panels.",
+      "Chint JS14P digital industrial timing relay for auxiliary control cabinet sequencing and pump/fan delay circuits, quoted New OEM by voltage and timing range.",
   },
 
   // Instrumentation
@@ -657,7 +657,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-instrumentation.webp",
     imageAlt: "Pratt & Whitney 02101SP001 speed sensor",
     summary:
-      "Pratt & Whitney 02101SP001 turbine speed sensor & probe catalogued under Instrumentation.",
+      "Pratt & Whitney 02101SP001 aeroderivative gas turbine rotational speed sensor and probe, supplied with OEM configuration and traceability confirmation prior to dispatch.",
   },
   {
     id: "allen-bradley-871c-dh10m30-a2",
@@ -691,7 +691,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/division-aircraft-mro.webp",
     imageAlt: "ABB 3HAC030923-001 drive unit DSQC664",
     summary:
-      "ABB 3HAC030923-001 DSQC664 drive unit listed under Electrical & Motors.",
+      "ABB 3HAC030923-001 DSQC664 industrial motor and servo drive unit for automation and plant actuation assemblies, supplied tested with serial inspection records.",
   },
   {
     id: "abb-m2ca355la",
@@ -757,7 +757,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-mechanical-transmission.webp",
     imageAlt: "Flender AA51DA accessory gearbox",
     summary:
-      "Flender AA51DA accessory gearbox for rotating equipment and power transmission trains.",
+      "Flender AA51DA industrial accessory gearbox for turbine-driven trains and rotating equipment packages, supplied OEM or overhauled against shaft ratio and nameplate data.",
   },
   {
     id: "flender-75a098-3",
@@ -805,7 +805,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-mechanical-transmission.webp",
     imageAlt: "AI-Tek 135-0034-005 locknut",
     summary:
-      "AI-Tek 135-0034-005 precision shaft locknut under Mechanical Power Transmission.",
+      "AI-Tek 135-0034-005 precision mechanical shaft locknut for rotating speed-pickup and power transmission assemblies, supplied New OEM to dimensional tolerances.",
   },
 
   // Seals, Filters & Consumables
@@ -889,7 +889,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-piping-fittings.webp",
     imageAlt: "Swagelok SS-400-1-6 tube to pipe adapter",
     summary:
-      "Swagelok SS-400-1-6 stainless tube-to-pipe adapter fitting under Piping & Fittings.",
+      "Swagelok SS-400-1-6 316 stainless steel tube-to-pipe male connector fitting (1/4 in. tube OD to 3/8 in. NPT) for leak-tight plant instrumentation and fuel manifolds.",
   },
   {
     id: "swagelok-ss1610-1-16",
@@ -921,7 +921,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-piping-fittings.webp",
     imageAlt: "Aerodyne Controls SE50171-X medium pressure hose",
     summary:
-      "Aerodyne Controls SE50171-X medium-pressure flexible hose under Piping & Fittings.",
+      "Aerodyne Controls SE50171-X medium-pressure flexible fluid transfer hose for pneumatic, fuel, and instrumentation piping manifolds, supplied New OEM to pressure specification.",
   },
   {
     id: "zenith-bpb-391-2-92-00",
@@ -937,7 +937,7 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/sourcing-turbine-rotor.webp",
     imageAlt: "Zenith Pumps BPB-391-2.92-00 metering gear pump",
     summary:
-      "Zenith Pumps BPB-391-2.92-00 precision metering gear pump under Compressors & Pumps.",
+      "Zenith Pumps BPB-391-2.92-00 precision rotary metering gear pump for accurate lubrication and additive dosing trains, quoted OEM or overhauled to capacity spec.",
   },
   {
     id: "dynalco-pmt557oat",
@@ -953,6 +953,6 @@ export const FEATURED_PRODUCTS: ProductCatalogItem[] = [
     image: "/images/cat-instrumentation.webp",
     imageAlt: "Dynalco PMT557OAT turbine speed switch",
     summary:
-      "Dynalco PMT557OAT 0-7500 Hz industrial speed switch catalogued under Instrumentation.",
+      "Dynalco PMT557OAT 0-7500 Hz programmable industrial overspeed switch for gas turbine and rotating machinery trip protection, quoted New OEM against setpoint requirements.",
   },
 ];
