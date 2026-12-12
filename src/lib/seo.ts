@@ -9,7 +9,8 @@ export const SITE_URL = (
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-TFL9VH5Q";
 export const GOOGLE_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "FNQpbo7ciAWLmF1v_OLDd18MJT_LcxnAil22rMoLtr8";
 export const BING_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() ||
   "49F1D9786DD0EE7E989DEA3F617D7A53";
