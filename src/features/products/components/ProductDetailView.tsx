@@ -10,10 +10,8 @@ import {
   DocumentCheckIcon,
   ShieldCheckIcon,
 } from "@/components/common/Icons";
-import {
-  getProductPageEditorialFaq,
-  type CatalogEditorialFaqData,
-} from "@/data/catalogSeo";
+import type { CatalogEditorialFaqData } from "@/types";
+import { getProductPageEditorialFaq } from "@/lib/catalog";
 import { toSlug } from "@/lib/slugs";
 import type { ProductCatalogItem } from "@/types";
 import { ProductCard } from "./ProductCard";
@@ -79,14 +77,20 @@ export function ProductDetailView({
           <div className="space-y-6 lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-line bg-white p-4 shadow-2xs">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100">
-                <Image
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                    Image on request
+                  </div>
+                )}
                 <span className="absolute top-3 left-3 inline-flex items-center rounded-md bg-navy/90 px-3 py-1 text-xs font-bold tracking-wider text-white uppercase">
                   {product.oem}
                 </span>

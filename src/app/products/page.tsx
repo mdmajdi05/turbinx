@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/common/JsonLd";
 import { CatalogueGridSkeleton } from "@/components/common/RouteSkeletons";
-import { PRODUCTS_EDITORIAL_FAQ } from "@/data/catalogSeo";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { FEATURED_PRODUCTS } from "@/data/products";
+import catalogSeoData from "@/data/catalogSeo.json";
+const { PRODUCTS_EDITORIAL_FAQ } = catalogSeoData;
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
+import { FEATURED_PRODUCTS } from "@/lib/products";
 import { ProductsPageView } from "@/features/products";
+import { queryCatalogProducts } from "@/lib/products";
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
 import {
   buildBreadcrumbSchema,
@@ -14,7 +16,7 @@ import {
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
-const DESCRIPTION = `Explore ${TOTAL_CATALOG_PRODUCTS} verified gas turbine parts, compressors, valves, automation controls, instrumentation, and MRO hardware across ${PRODUCT_CATEGORIES.length} categories from TurbinX.`;
+const DESCRIPTION = `Explore ${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} verified gas turbine parts, compressors, valves, automation controls, instrumentation, and MRO hardware across ${PRODUCT_CATEGORIES.length} categories from TurbinX.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Products Catalogue",
@@ -31,6 +33,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ProductsPage() {
+  const initialCatalog = queryCatalogProducts({ pageSize: 24 });
+
   return (
     <>
       <JsonLd
@@ -43,7 +47,7 @@ export default function ProductsPage() {
             name: "Industrial Spare Products Catalogue",
             description: DESCRIPTION,
             path: "/products",
-            items: FEATURED_PRODUCTS.map((p) => ({
+            items: FEATURED_PRODUCTS.slice(0, 24).map((p) => ({
               name: `${p.oem} ${p.partNumber} ${p.title}`,
               path: `/products/${p.id}`,
             })),
@@ -52,7 +56,7 @@ export default function ProductsPage() {
         ]}
       />
       <Suspense fallback={<CatalogueGridSkeleton />}>
-        <ProductsPageView />
+        <ProductsPageView initialCatalog={initialCatalog} />
       </Suspense>
     </>
   );

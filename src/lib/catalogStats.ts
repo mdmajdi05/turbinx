@@ -1,27 +1,47 @@
-import { FEATURED_PRODUCTS } from "@/data/products";
+import brandsJson from "@/data/brands.json";
+import categoriesJson from "@/data/categories.json";
 
-export const TOTAL_CATALOG_PRODUCTS = FEATURED_PRODUCTS.length;
+const CAT_DATA = categoriesJson as {
+  categories: { slug: string; partCount: number }[];
+};
+
+const BRAND_DATA = brandsJson as {
+  name: string;
+  count: number;
+}[];
+
+const CATEGORY_COUNT_MAP: Record<string, number> = Object.fromEntries(
+  CAT_DATA.categories.map((cat) => [cat.slug, cat.partCount]),
+);
+
+const OEM_COUNT_MAP: Record<string, number> = Object.fromEntries(
+  BRAND_DATA.map((brand) => [brand.name.trim().toLowerCase(), brand.count]),
+);
+
+export const TOTAL_CATALOG_PRODUCTS = CAT_DATA.categories.reduce(
+  (sum, cat) => sum + cat.partCount,
+  0,
+);
 
 export function getCategoryProductCount(categorySlug: string): number {
-  return FEATURED_PRODUCTS.filter((p) => p.categorySlug === categorySlug)
-    .length;
+  return CATEGORY_COUNT_MAP[categorySlug] ?? 0;
 }
 
 export function getOemProductCount(oemName: string): number {
-  const target = oemName.trim().toLowerCase();
-  return FEATURED_PRODUCTS.filter(
-    (p) => p.oem.trim().toLowerCase() === target,
-  ).length;
+  return OEM_COUNT_MAP[oemName.trim().toLowerCase()] ?? 0;
 }
 
 export function formatCategoryPartsBadge(count: number): string {
-  return `${count} ${count === 1 ? "PART" : "PARTS"}`;
+  const formatted = count.toLocaleString("en-US");
+  return `${formatted} ${count === 1 ? "PART" : "PARTS"}`;
 }
 
 export function formatPartsCount(count: number): string {
-  return `${count} ${count === 1 ? "part" : "parts"}`;
+  const formatted = count.toLocaleString("en-US");
+  return `${formatted} ${count === 1 ? "part" : "parts"}`;
 }
 
 export function formatListedParts(count: number): string {
-  return `${count} ${count === 1 ? "Listed Part" : "Listed Parts"}`;
+  const formatted = count.toLocaleString("en-US");
+  return `${formatted} ${count === 1 ? "Listed Part" : "Listed Parts"}`;
 }

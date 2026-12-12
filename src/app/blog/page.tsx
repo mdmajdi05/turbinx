@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/common/JsonLd";
-import { BLOG_POSTS } from "@/data/blog";
+import blogData from "@/data/blog.json";
+const { BLOG_POSTS } = blogData;
 import { BlogListView } from "@/features/blog";
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";

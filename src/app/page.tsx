@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/common/JsonLd";
-import { PROCUREMENT_FAQS } from "@/data/home";
+import homeData from "@/data/home.json";
+const { PROCUREMENT_FAQS } = homeData;
+import { getHomepagePreviewProducts } from "@/lib/products";
 import { HomePageView } from "@/features/home/components/HomePageView";
 import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/schema";
 import { buildPageMetadata, ROOT_DESCRIPTION, ROOT_KEYWORDS } from "@/lib/seo";
@@ -14,6 +16,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
+  const featuredProducts = getHomepagePreviewProducts();
+
   return (
     <>
       <JsonLd
@@ -22,7 +26,7 @@ export default function HomePage() {
           buildFaqSchema(PROCUREMENT_FAQS),
         ]}
       />
-      <HomePageView />
+      <HomePageView featuredProducts={featuredProducts} />
     </>
   );
 }

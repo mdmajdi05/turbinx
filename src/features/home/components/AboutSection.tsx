@@ -9,7 +9,8 @@ import {
   CpuChipIcon,
   GlobeIcon,
 } from "@/components/common/Icons";
-import { ABOUT_CONTENT } from "@/data/home";
+import homeData from "@/data/home.json";
+const { ABOUT_CONTENT } = homeData;
 import turbineRotorImage from "../../../../public/images/sourcing-turbine-rotor.webp";
 
 export function AboutSection() {

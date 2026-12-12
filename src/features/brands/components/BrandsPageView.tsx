@@ -10,8 +10,9 @@ import {
   BRAND_DIRECTORY_GROUPS,
   BRAND_LOGO_BY_SLUG,
   TOTAL_DIRECTORY_BRANDS_COUNT,
-} from "@/data/brands";
-import { BRANDS_EDITORIAL_FAQ } from "@/data/catalogSeo";
+} from "@/lib/catalog";
+import catalogSeoData from "@/data/catalogSeo.json";
+const { BRANDS_EDITORIAL_FAQ } = catalogSeoData;
 import { toSlug } from "@/lib/slugs";
 import { BrandCard } from "./BrandCard";
 

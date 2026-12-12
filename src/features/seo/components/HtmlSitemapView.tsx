@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/common/Icons";
-import { BLOG_POSTS } from "@/data/blog";
-import { BRAND_DIRECTORY_GROUPS, TOTAL_DIRECTORY_BRANDS_COUNT } from "@/data/brands";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { FEATURED_PRODUCTS } from "@/data/products";
+import blogData from "@/data/blog.json";
+const { BLOG_POSTS } = blogData;
+import { BRAND_DIRECTORY_GROUPS, TOTAL_DIRECTORY_BRANDS_COUNT } from "@/lib/catalog";
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
+import { FEATURED_PRODUCTS } from "@/lib/products";
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
 import { toSlug } from "@/lib/slugs";
 
@@ -15,7 +16,8 @@ const CORE_PAGES = [
   { label: "About TurbinX", href: "/about" },
   { label: "Engineering & Procurement Blog", href: "/blog" },
   { label: "Contact Technical Sourcing Desk", href: "/contact" },
-  { label: "XML Sitemap", href: "/sitemap.xml" },
+  { label: "XML Sitemap (Part 1)", href: "/sitemap/0.xml" },
+  { label: "XML Sitemap (Part 2)", href: "/sitemap/1.xml" },
   { label: "LLM Crawler Guide (llms.txt)", href: "/llms.txt" },
 ] as const;
 
@@ -41,8 +43,8 @@ export function HtmlSitemapView() {
             Complete structured index of core pages,{" "}
             {PRODUCT_CATEGORIES.length} industrial system categories,{" "}
             {TOTAL_DIRECTORY_BRANDS_COUNT} OEM manufacturers,{" "}
-            {BLOG_POSTS.length} technical guides, and {TOTAL_CATALOG_PRODUCTS}{" "}
-            listed spare parts.
+            {BLOG_POSTS.length} technical guides, and{" "}
+            {TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} listed spare parts.
           </p>
         </div>
 
@@ -157,7 +159,8 @@ export function HtmlSitemapView() {
         {/* Indexed Spare Parts */}
         <div className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-2xs">
           <h2 className="border-b border-line pb-3 text-base font-bold text-navy">
-            Indexed Spare Parts Catalogue ({FEATURED_PRODUCTS.length})
+            Featured Spare Parts Highlights ({FEATURED_PRODUCTS.length} of{" "}
+            {TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} Indexed)
           </h2>
           <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURED_PRODUCTS.map((product) => (

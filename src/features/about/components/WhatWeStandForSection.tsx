@@ -8,9 +8,10 @@ import {
   DocumentCheckIcon,
   ShieldCheckIcon,
 } from "@/components/common/Icons";
-import { WHAT_WE_STAND_FOR_CONTENT } from "@/data/about";
+import aboutData from "@/data/about.json";
+const { WHAT_WE_STAND_FOR_CONTENT } = aboutData;
 
-function renderValueIcon(icon: "shield" | "document" | "cog" | "clock") {
+function renderValueIcon(icon: string) {
   switch (icon) {
     case "shield":
       return <ShieldCheckIcon className="h-5 w-5" />;

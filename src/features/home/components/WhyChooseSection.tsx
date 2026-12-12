@@ -4,10 +4,10 @@ import {
   DocumentCheckIcon,
   GlobeIcon,
 } from "@/components/common/Icons";
-import { WHY_CHOOSE_TURBINX } from "@/data/home";
-import type { WhyChooseIconKey } from "@/types";
+import homeData from "@/data/home.json";
+const { WHY_CHOOSE_TURBINX } = homeData;
 
-function renderWhyIcon(icon: WhyChooseIconKey) {
+function renderWhyIcon(icon: string) {
   const cls = "h-5 w-5";
   switch (icon) {
     case "options":
@@ -17,6 +17,7 @@ function renderWhyIcon(icon: WhyChooseIconKey) {
     case "urgent":
       return <ClockFastIcon className={cls} />;
     case "global":
+    default:
       return <GlobeIcon className={cls} />;
   }
 }

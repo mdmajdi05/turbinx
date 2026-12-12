@@ -9,9 +9,10 @@ import {
   GlobeIcon,
   MailIcon,
 } from "@/components/common/Icons";
-import { CONTACT_CHANNELS, CONTACT_PAGE_HERO } from "@/data/contact";
+import contactData from "@/data/contact.json";
+const { CONTACT_CHANNELS, CONTACT_PAGE_HERO } = contactData;
 
-function renderChannelIcon(icon: "mail" | "clock" | "globe") {
+function renderChannelIcon(icon: string) {
   switch (icon) {
     case "clock":
       return <ClockFastIcon className="h-5 w-5" />;

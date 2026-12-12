@@ -6,7 +6,8 @@ import {
   ShieldCheckIcon,
   StarIcon,
 } from "@/components/common/Icons";
-import { TRUSTED_REVIEWS } from "@/data/home";
+import homeData from "@/data/home.json";
+const { TRUSTED_REVIEWS } = homeData;
 
 const STAR_INDICES = [0, 1, 2, 3, 4] as const;
 

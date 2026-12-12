@@ -3,11 +3,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/common/Icons";
-import {
-  OPERATOR_TEAM_FILTERS,
-  WHY_OPERATORS_CHOOSE_US_CONTENT,
-  type OperatorTeamFilter,
-} from "@/data/about";
+import aboutData from "@/data/about.json";
+import type { OperatorTeamFilter } from "@/types";
+const { OPERATOR_TEAM_FILTERS, WHY_OPERATORS_CHOOSE_US_CONTENT } = aboutData;
 
 export function WhyOperatorsChooseUsSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -57,7 +55,9 @@ export function WhyOperatorsChooseUsSection() {
                 <button
                   key={filter.id}
                   type="button"
-                  onClick={() => setActiveTeamFilter(filter.id)}
+                  onClick={() =>
+                    setActiveTeamFilter(filter.id as OperatorTeamFilter)
+                  }
                   className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition ${
                     active
                       ? "text-white"

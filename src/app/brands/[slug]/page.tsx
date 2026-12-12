@@ -6,10 +6,10 @@ import { DetailPageSkeleton } from "@/components/common/RouteSkeletons";
 import {
   ALL_BRAND_CARDS,
   BRAND_DIRECTORY_GROUPS,
-} from "@/data/brands";
-import { getBrandPageEditorialFaq } from "@/data/catalogSeo";
-import { FEATURED_PRODUCTS } from "@/data/products";
+} from "@/lib/catalog";
+import { getBrandPageEditorialFaq } from "@/lib/catalog";
 import { BrandDetailView } from "@/features/brands";
+import { queryCatalogProducts } from "@/lib/products";
 import {
   buildBreadcrumbSchema,
   buildCollectionPageSchema,
@@ -105,10 +105,11 @@ async function BrandDetailContent({
     (card) => card.id === brand.slug || toSlug(card.name) === brand.slug,
   );
 
-  const brandProducts = FEATURED_PRODUCTS.filter(
-    (p) => p.oem.toLowerCase() === brand.name.toLowerCase(),
-  );
-  const hasIndexedProducts = brandProducts.length > 0;
+  const brandCatalog = queryCatalogProducts({
+    oem: brand.name,
+    pageSize: 24,
+  });
+  const hasIndexedProducts = brandCatalog.totalMatches > 0;
   const brandDescription =
     featuredBrand?.description ??
     `Genuine OEM and aftermarket ${brand.name} spare parts under ${brand.groupTitle}.`;
@@ -117,7 +118,9 @@ async function BrandDetailContent({
     brandName: brand.name,
     groupTitle: brand.groupTitle,
     partsCountLabel: brand.partsCountLabel,
-    verifiedMpns: brandProducts.map((p) => p.partNumber),
+    verifiedMpns:
+      featuredBrand?.verifiedMpns ??
+      brandCatalog.items.slice(0, 4).map((p) => p.partNumber),
     brandDescription,
   });
 
@@ -134,7 +137,7 @@ async function BrandDetailContent({
             name: `${brand.name} Spare Parts`,
             description: brandDescription,
             path: `/brands/${brand.slug}`,
-            items: brandProducts.map((p) => ({
+            items: brandCatalog.items.map((p) => ({
               name: `${p.oem} ${p.partNumber} ${p.title}`,
               path: `/products/${p.id}`,
             })),
@@ -148,6 +151,7 @@ async function BrandDetailContent({
         partsCountLabel={brand.partsCountLabel}
         groupTitle={brand.groupTitle}
         featuredBrand={featuredBrand}
+        initialCatalog={brandCatalog}
         hasIndexedProducts={hasIndexedProducts}
         editorialFaq={editorialFaq}
       />

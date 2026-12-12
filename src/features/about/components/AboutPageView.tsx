@@ -1,5 +1,6 @@
 import { CatalogEditorialFaqSection } from "@/components/common/CatalogEditorialFaqSection";
-import { ABOUT_EDITORIAL_FAQ } from "@/data/catalogSeo";
+import catalogSeoData from "@/data/catalogSeo.json";
+const { ABOUT_EDITORIAL_FAQ } = catalogSeoData;
 import { AboutHeroSection } from "./AboutHeroSection";
 import { ResultsSection } from "./ResultsSection";
 import { WhatWeStandForSection } from "./WhatWeStandForSection";

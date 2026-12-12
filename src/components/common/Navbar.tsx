@@ -7,9 +7,10 @@ import {
   BRAND_DIRECTORY_GROUPS,
   FEATURED_BRAND_CARDS,
   TOTAL_DIRECTORY_BRANDS_COUNT,
-} from "@/data/brands";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { NAVBAR_LINKS, SITE_INFO } from "@/data/home";
+} from "@/lib/catalog";
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
+import homeData from "@/data/home.json";
+const { NAVBAR_LINKS, SITE_INFO } = homeData;
 import {
   formatPartsCount,
   getCategoryProductCount,
@@ -21,7 +22,7 @@ import {
   ChevronDownIcon,
   CloseIcon,
   MenuIcon,
-  TurbinxLogoMark,
+  TurbinxBrandLogo,
 } from "./Icons";
 
 const LEADING_DROPDOWN_BRANDS = FEATURED_BRAND_CARDS.slice(0, 9);
@@ -95,18 +96,7 @@ export function Navbar() {
             }}
             className="group flex items-center gap-3"
           >
-            <TurbinxLogoMark
-              className="h-10 w-10 transition-transform duration-200 group-hover:scale-[1.03]"
-              idPrefix="tx-nav"
-            />
-            <div className="flex flex-col leading-none">
-              <span className="text-[21px] font-extrabold tracking-tight text-navy">
-                Turbin<span className="text-brand">X</span>
-              </span>
-              <span className="mt-0.5 text-[9.5px] font-bold tracking-[0.2em] text-muted uppercase">
-                Industrial Supply
-              </span>
-            </div>
+            <TurbinxBrandLogo variant="light" idPrefix="tx-nav" />
           </Link>
 
           <nav
@@ -370,7 +360,7 @@ export function Navbar() {
               {/* Dropdown Footer */}
               <div className="flex items-center justify-between border-t border-line bg-surface-subtle px-5 py-3">
                 <p className="text-[11px] font-medium text-muted">
-                  {TOTAL_CATALOG_PRODUCTS} indexed parts across{" "}
+                  {TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} indexed parts across{" "}
                   {PRODUCT_CATEGORIES.length} categories &amp;{" "}
                   {TOTAL_DIRECTORY_BRANDS_COUNT} OEMs
                 </p>

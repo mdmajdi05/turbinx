@@ -24,6 +24,8 @@ export const CATEGORY_SLUG_ALIASES: Record<string, string> = {
   "seals-filters-consumables": "seals-filters",
   "seals-filters-and-consumables": "seals-filters",
   "piping-and-fittings": "piping-fittings",
+  "aerospace-defense-components": "aerospace-defense",
+  "aerospace-and-defense-components": "aerospace-defense",
 };
 
 export const BRAND_SLUG_ALIASES: Record<string, string> = {

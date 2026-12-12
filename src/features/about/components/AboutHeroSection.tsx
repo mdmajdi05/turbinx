@@ -10,7 +10,8 @@ import {
   CpuChipIcon,
   GlobeIcon,
 } from "@/components/common/Icons";
-import { ABOUT_PAGE_HERO } from "@/data/about";
+import aboutData from "@/data/about.json";
+const { ABOUT_PAGE_HERO } = aboutData;
 import turbineRotorImage from "../../../../public/images/sourcing-turbine-rotor.webp";
 
 const ANCHOR_ITEMS = [

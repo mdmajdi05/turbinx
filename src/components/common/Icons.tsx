@@ -1,78 +1,108 @@
 import type { SVGProps } from "react";
 
 export function TurbinxLogoMark({
-  className = "h-10 w-10",
+  className = "h-9 w-auto",
+  variant = "light",
   idPrefix = "tx-logo",
 }: {
   className?: string;
+  variant?: "light" | "dark";
   idPrefix?: string;
 }) {
-  const metalGradId = `${idPrefix}-metal`;
-  const edgeGradId = `${idPrefix}-edge`;
+  const maskId = `${idPrefix}-swoosh`;
+  const tFill = variant === "dark" ? "#FFFFFF" : "#0A192F";
+  const xFill = variant === "dark" ? "#10B981" : "#0F6B4E";
 
   return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F6B4E] via-[#0B5840] to-[#063A29] p-1 shadow-[0_6px_16px_-4px_rgba(15,107,78,0.45)] ring-1 ring-white/15 ${className}`}
+    <svg
+      viewBox="0 0 68 44"
+      className={className}
+      fill="none"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 64 64" className="h-full w-full" fill="none">
-        <defs>
-          <linearGradient id={metalGradId} x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="52%" stopColor="#E6EEF2" />
-            <stop offset="100%" stopColor="#C3D0D8" />
-          </linearGradient>
-          <linearGradient id={edgeGradId} x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.6" />
-          </linearGradient>
-        </defs>
+      <defs>
+        <mask id={maskId}>
+          <rect width="68" height="44" fill="white" />
+          {/* Aerodynamic turbine-blade swoosh separating T and X */}
+          <path
+            d="M7.5 41.5 C19 32 32 23.5 49 16.5"
+            stroke="black"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </mask>
+      </defs>
 
-        {/* Top T crossbar & pointed vertical stem */}
+      <g mask={`url(#${maskId})`}>
+        {/* Forward-slanted T */}
         <path
-          d="M10 11H54L50.5 17.5H35.5V24L32 27.8L28.5 24V17.5H13.5L10 11Z"
-          fill={`url(#${metalGradId})`}
-          stroke={`url(#${edgeGradId})`}
-          strokeWidth="0.9"
-          strokeLinejoin="round"
+          d="M5 4.5 H39.5 L34.2 11.2 H24 L15.4 39.2 L9.2 40.5 L16.8 11.2 H2 L5 4.5 Z"
+          fill={tFill}
         />
 
-        {/* Interlocking X: upper-left wing */}
+        {/* Interlocking diagonal X */}
         <path
-          d="M15.5 20H22.5L30.7 28.5L27.2 32.2L15.5 20Z"
-          fill={`url(#${metalGradId})`}
-          stroke={`url(#${edgeGradId})`}
-          strokeWidth="0.8"
-          strokeLinejoin="round"
+          d="M31.5 11.2 H40.5 L46.2 19.6 L55.4 4.5 H64.8 L50.4 23.2 L62.2 40.5 H52.8 L44.2 28.4 L22.5 40.5 H12.2 L38.2 22.8 L31.5 11.2 Z"
+          fill={xFill}
         />
+      </g>
+    </svg>
+  );
+}
 
-        {/* Interlocking X: lower-right wing */}
-        <path
-          d="M36.8 34.8L48.5 47H41.5L33.3 38.5L36.8 34.8Z"
-          fill={`url(#${metalGradId})`}
-          stroke={`url(#${edgeGradId})`}
-          strokeWidth="0.8"
-          strokeLinejoin="round"
-        />
+export function TurbinxBrandLogo({
+  variant = "light",
+  idPrefix = "tx-brand",
+}: {
+  variant?: "light" | "dark";
+  idPrefix?: string;
+}) {
+  const isDark = variant === "dark";
 
-        {/* Continuous / blade passing over */}
-        <path
-          d="M15.5 47L41.5 20H48.5L22.5 47H15.5Z"
-          fill={`url(#${metalGradId})`}
-          stroke="#074330"
-          strokeWidth="0.7"
-          strokeLinejoin="round"
-        />
-
-        {/* Bottom turbine nozzle / shaft tip */}
-        <path
-          d="M32 39.8L35.8 44V51.2H34.2V54.2H29.8V51.2H28.2V44L32 39.8Z"
-          fill={`url(#${metalGradId})`}
-          stroke={`url(#${edgeGradId})`}
-          strokeWidth="0.8"
-          strokeLinejoin="round"
-        />
-      </svg>
+  return (
+    <span className="inline-flex items-center gap-2.5 sm:gap-3">
+      <TurbinxLogoMark
+        className="h-8 w-auto shrink-0 transition-transform duration-200 group-hover:scale-[1.03] sm:h-9"
+        variant={variant}
+        idPrefix={idPrefix}
+      />
+      <span
+        aria-hidden="true"
+        className={`h-8 w-[1.5px] shrink-0 sm:h-9 ${
+          isDark ? "bg-slate-600" : "bg-navy/85"
+        }`}
+      />
+      <span className="flex flex-col leading-none">
+        <span
+          className={`text-[22px] font-black tracking-[-0.03em] sm:text-[25px] ${
+            isDark ? "text-white" : "text-navy"
+          }`}
+        >
+          Turbin
+          <span className={isDark ? "text-emerald-400" : "text-brand"}>X</span>
+        </span>
+        <span className="mt-1 flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className={`h-[1.5px] w-3 shrink-0 sm:w-4 ${
+              isDark ? "bg-emerald-400" : "bg-brand"
+            }`}
+          />
+          <span
+            className={`text-[7.5px] font-extrabold tracking-[0.22em] uppercase sm:text-[8.5px] ${
+              isDark ? "text-slate-300" : "text-navy"
+            }`}
+          >
+            Industrial Supply
+          </span>
+          <span
+            aria-hidden="true"
+            className={`h-[1.5px] w-3 shrink-0 sm:w-4 ${
+              isDark ? "bg-emerald-400" : "bg-brand"
+            }`}
+          />
+        </span>
+      </span>
     </span>
   );
 }
@@ -361,4 +391,67 @@ export function CopyIcon(props: SVGProps<SVGSVGElement>) {
       <path strokeLinecap="round" strokeLinejoin="round" d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2A1.7 1.7 0 0 0 3.5 5.2v6.1A1.7 1.7 0 0 0 5.2 13H7" />
     </svg>
   );
+}
+
+export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.08c-.25.7-1.44 1.33-2 1.41-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.28 1.67 2.08 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z" />
+    </svg>
+  );
+}
+
+export function FacebookIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M13.5 22v-8.8h2.95l.44-3.43H13.5V7.58c0-.99.28-1.67 1.7-1.67h1.82V2.84c-.31-.04-1.4-.14-2.66-.14-2.63 0-4.43 1.61-4.43 4.56v2.51H6.95v3.43h2.98V22h3.57Z" />
+    </svg>
+  );
+}
+
+export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true" {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.44 13.02c0-3.22-1.72-4.72-4.01-4.72-1.85 0-2.68 1.02-3.14 1.73V8.5h-3.38c.05.98 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.9.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1.01 1.85 2.49V19.5h3.31v-6.48Z" />
+    </svg>
+  );
+}
+
+export function TwitterXIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M18.24 2.25h3.31l-7.23 8.26 8.51 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64Z" />
+    </svg>
+  );
+}
+
+export function SocialIcon({
+  name,
+  className = "h-4 w-4",
+}: {
+  name: "whatsapp" | "facebook" | "instagram" | "linkedin" | "twitter";
+  className?: string;
+}) {
+  switch (name) {
+    case "whatsapp":
+      return <WhatsAppIcon className={className} />;
+    case "facebook":
+      return <FacebookIcon className={className} />;
+    case "instagram":
+      return <InstagramIcon className={className} />;
+    case "linkedin":
+      return <LinkedInIcon className={className} />;
+    case "twitter":
+      return <TwitterXIcon className={className} />;
+  }
 }

@@ -1,3 +1,4 @@
+import type { ProductCatalogItem } from "@/types";
 import { HomeBrandsSection } from "@/features/brands";
 import { HomeCategoriesSection } from "@/features/categories";
 import { HomeProductsSection } from "@/features/products";
@@ -10,7 +11,11 @@ import { SourcingProcessSection } from "./SourcingProcessSection";
 import { TrustedReviewsSection } from "./TrustedReviewsSection";
 import { WhyChooseSection } from "./WhyChooseSection";
 
-export function HomePageView() {
+export function HomePageView({
+  featuredProducts,
+}: {
+  featuredProducts: ProductCatalogItem[];
+}) {
   return (
     <>
       <HeroSection />
@@ -18,7 +23,7 @@ export function HomePageView() {
       <SourcingProcessSection />
       <HomeCategoriesSection />
       <HomeBrandsSection />
-      <HomeProductsSection />
+      <HomeProductsSection featuredProducts={featuredProducts} />
       <WhyChooseSection />
       <TrustedReviewsSection />
       <ServicesSection />

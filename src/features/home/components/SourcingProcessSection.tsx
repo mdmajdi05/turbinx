@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRightIcon } from "@/components/common/Icons";
-import { SOURCING_PROCESS } from "@/data/home";
+import homeData from "@/data/home.json";
+const { SOURCING_PROCESS } = homeData;
 
 const PIPE_PATHS = [
   {

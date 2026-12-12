@@ -3,8 +3,12 @@ import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/common/JsonLd";
 import { DetailPageSkeleton } from "@/components/common/RouteSkeletons";
-import { getProductPageEditorialFaq } from "@/data/catalogSeo";
-import { FEATURED_PRODUCTS } from "@/data/products";
+import { getProductPageEditorialFaq } from "@/lib/catalog";
+import {
+  FEATURED_PRODUCTS,
+  getProductBySlug,
+  getRelatedProducts,
+} from "@/lib/products";
 import { ProductDetailView } from "@/features/products";
 import {
   buildBreadcrumbSchema,
@@ -12,23 +16,6 @@ import {
   buildProductSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
-import { toSlug } from "@/lib/slugs";
-
-function findCanonicalProduct(rawSlug: string) {
-  const exact = FEATURED_PRODUCTS.find((p) => p.id === rawSlug);
-  if (exact) return { product: exact, isCanonical: true };
-
-  const normalized = toSlug(decodeURIComponent(rawSlug));
-  const byIdNormalized = FEATURED_PRODUCTS.find((p) => p.id === normalized);
-  if (byIdNormalized) return { product: byIdNormalized, isCanonical: false };
-
-  const byMpn = FEATURED_PRODUCTS.find(
-    (p) => toSlug(p.partNumber) === normalized,
-  );
-  if (byMpn) return { product: byMpn, isCanonical: false };
-
-  return null;
-}
 
 export function generateStaticParams() {
   return FEATURED_PRODUCTS.map((product) => ({
@@ -42,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const resolved = findCanonicalProduct(slug);
+  const resolved = getProductBySlug(slug);
   if (!resolved) {
     return buildPageMetadata({
       title: "Product Not Found",
@@ -57,7 +44,7 @@ export async function generateMetadata({
     title: `${product.oem} ${product.partNumber} ${product.title}`,
     description: product.summary,
     path: `/products/${product.id}`,
-    image: product.image,
+    image: product.image ?? undefined,
     keywords: [
       product.partNumber,
       `${product.oem} ${product.partNumber}`,
@@ -75,7 +62,7 @@ async function ProductDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const resolved = findCanonicalProduct(slug);
+  const resolved = getProductBySlug(slug);
 
   if (!resolved) {
     notFound();
@@ -86,9 +73,7 @@ async function ProductDetailContent({
   }
 
   const { product } = resolved;
-  const relatedProducts = FEATURED_PRODUCTS.filter(
-    (p) => p.id !== product.id && p.categorySlug === product.categorySlug,
-  ).slice(0, 3);
+  const relatedProducts = getRelatedProducts(product, 3);
   const editorialFaq = getProductPageEditorialFaq(product);
 
   return (

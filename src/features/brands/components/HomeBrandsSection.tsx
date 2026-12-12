@@ -4,7 +4,7 @@ import {
   BRANDS_SECTION_COPY,
   FEATURED_BRAND_CARDS,
   TOTAL_DIRECTORY_BRANDS_COUNT,
-} from "@/data/brands";
+} from "@/lib/catalog";
 import { BrandCard } from "./BrandCard";
 
 export function HomeBrandsSection() {

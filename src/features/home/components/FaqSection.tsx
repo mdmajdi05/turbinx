@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDownIcon } from "@/components/common/Icons";
-import { PROCUREMENT_FAQS } from "@/data/home";
+import homeData from "@/data/home.json";
+const { PROCUREMENT_FAQS } = homeData;
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(

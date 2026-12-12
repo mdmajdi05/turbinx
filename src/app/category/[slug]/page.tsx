@@ -3,10 +3,10 @@ import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/common/JsonLd";
 import { CatalogueGridSkeleton } from "@/components/common/RouteSkeletons";
-import { getCategoryPageEditorialFaq } from "@/data/catalogSeo";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
-import { FEATURED_PRODUCTS } from "@/data/products";
+import { getCategoryPageEditorialFaq } from "@/lib/catalog";
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { ProductsPageView } from "@/features/products";
+import { queryCatalogProducts } from "@/lib/products";
 import {
   buildBreadcrumbSchema,
   buildCollectionPageSchema,
@@ -122,9 +122,10 @@ async function CategoryContent({
   }
 
   if (resolved.kind === "category") {
-    const categoryProducts = FEATURED_PRODUCTS.filter(
-      (p) => p.categorySlug === resolved.category.slug,
-    );
+    const initialCatalog = queryCatalogProducts({
+      categorySlug: resolved.category.slug,
+      pageSize: 24,
+    });
     const editorialFaq = getCategoryPageEditorialFaq({
       categoryTitle: resolved.category.title,
       description: resolved.category.description,
@@ -149,7 +150,7 @@ async function CategoryContent({
               name: `${resolved.category.title} Spare Parts`,
               description: resolved.category.description,
               path: `/category/${resolved.category.slug}`,
-              items: categoryProducts.map((p) => ({
+              items: initialCatalog.items.map((p) => ({
                 name: `${p.oem} ${p.partNumber} ${p.title}`,
                 path: `/products/${p.id}`,
               })),
@@ -159,6 +160,7 @@ async function CategoryContent({
         />
         <ProductsPageView
           key={resolved.category.slug}
+          initialCatalog={initialCatalog}
           initialCategorySlug={resolved.category.slug}
           headingPrefix={resolved.category.title}
           headingHighlight={resolved.category.partsCountLabel}
@@ -174,12 +176,11 @@ async function CategoryContent({
     );
   }
 
-  const subProducts = FEATURED_PRODUCTS.filter(
-    (p) =>
-      p.subcategory === resolved.subName &&
-      (!resolved.parentCategory ||
-        p.categorySlug === resolved.parentCategory.slug),
-  );
+  const initialCatalog = queryCatalogProducts({
+    categorySlug: resolved.parentCategory?.slug ?? "all",
+    subcategory: resolved.subName,
+    pageSize: 24,
+  });
   const editorialFaq = getCategoryPageEditorialFaq({
     categoryTitle: resolved.subName,
     description: `Filtered ${resolved.subName} spare parts across our industrial catalogue${resolved.parentCategory ? ` under ${resolved.parentCategory.title}` : ""}.`,
@@ -188,8 +189,8 @@ async function CategoryContent({
       : [resolved.subName],
     featuredBrands: resolved.parentCategory
       ? resolved.parentCategory.featuredBrands
-      : Array.from(new Set(subProducts.map((p) => p.oem))),
-    partsCountLabel: `${subProducts.length} LISTED`,
+      : Array.from(new Set(initialCatalog.items.map((p) => p.oem))),
+    partsCountLabel: `${initialCatalog.totalMatches.toLocaleString("en-US")} LISTED`,
   });
 
   return (
@@ -223,7 +224,7 @@ async function CategoryContent({
             name: `${resolved.subName} Spare Parts`,
             description: `Filtered ${resolved.subName} spare parts across our industrial catalogue.`,
             path: `/category/${resolved.canonicalSlug}`,
-            items: subProducts.map((p) => ({
+            items: initialCatalog.items.map((p) => ({
               name: `${p.oem} ${p.partNumber} ${p.title}`,
               path: `/products/${p.id}`,
             })),
@@ -233,6 +234,7 @@ async function CategoryContent({
       />
       <ProductsPageView
         key={resolved.canonicalSlug}
+        initialCatalog={initialCatalog}
         initialCategorySlug={resolved.parentCategory?.slug ?? "all"}
         initialSubcategory={resolved.subName}
         headingPrefix={resolved.subName}

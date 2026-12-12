@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { FOOTER_COLUMNS, SITE_INFO } from "@/data/home";
-import { TurbinxLogoMark } from "./Icons";
+import homeData from "@/data/home.json";
+const { FOOTER_COLUMNS, SITE_INFO } = homeData;
+import { SOCIAL_LINKS } from "@/lib/social";
+import { MailIcon, SocialIcon, TurbinxBrandLogo } from "./Icons";
 
 export function Footer() {
   return (
@@ -9,16 +11,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}
           <div>
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <TurbinxLogoMark className="h-10 w-10 transition-transform duration-200 group-hover:scale-[1.03]" idPrefix="tx-footer" />
-              <div className="flex flex-col leading-none">
-                <span className="text-[21px] font-extrabold tracking-tight text-white">
-                  Turbin<span className="text-emerald-400">X</span>
-                </span>
-                <span className="mt-0.5 text-[9.5px] font-bold tracking-[0.2em] text-slate-400 uppercase">
-                  Industrial Supply
-                </span>
-              </div>
+            <Link href="/" className="group inline-flex items-center">
+              <TurbinxBrandLogo variant="dark" idPrefix="tx-footer" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
               Precision gas turbine, compressor, automation, and aircraft spare
@@ -28,11 +22,32 @@ export function Footer() {
             <p className="mt-4 text-sm">
               <a
                 href={`mailto:${SITE_INFO.email}`}
-                className="font-medium text-emerald-400 transition hover:text-emerald-300"
+                className="inline-flex items-center gap-2 font-medium text-emerald-400 transition hover:text-emerald-300"
               >
-                {SITE_INFO.email}
+                <MailIcon className="h-4 w-4 shrink-0" />
+                <span>{SITE_INFO.email}</span>
               </a>
             </p>
+
+            {/* Social Channels driven by single SOCIAL_LINKS variable */}
+            <div
+              className="mt-5 flex flex-wrap items-center gap-2.5"
+              aria-label="TurbinX social and messaging channels"
+            >
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  title={social.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/70 text-slate-300 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:bg-emerald-500/15 hover:text-emerald-400"
+                >
+                  <SocialIcon name={social.id} className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Link Columns */}

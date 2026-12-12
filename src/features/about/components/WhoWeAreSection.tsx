@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircleIcon } from "@/components/common/Icons";
-import { WHO_WE_ARE_CONTENT } from "@/data/about";
+import aboutData from "@/data/about.json";
+const { WHO_WE_ARE_CONTENT } = aboutData;
 import turbinePartsImage from "../../../../public/images/division-turbine-parts.webp";
 
 export function WhoWeAreSection() {

@@ -8,7 +8,7 @@ import {
   CheckCircleIcon,
   ChevronDownIcon,
 } from "@/components/common/Icons";
-import type { CatalogEditorialFaqData } from "@/data/catalogSeo";
+import type { CatalogEditorialFaqData } from "@/types";
 
 interface CatalogEditorialFaqSectionProps {
   data: CatalogEditorialFaqData;

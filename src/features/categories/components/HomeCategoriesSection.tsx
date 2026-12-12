@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/common/Icons";
-import { CATEGORIES_SECTION_COPY, PRODUCT_CATEGORIES } from "@/data/categories";
+import { CATEGORIES_SECTION_COPY, PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { CategoryCard } from "./CategoryCard";
 
 const HOMEPAGE_CATEGORY_PREVIEW = PRODUCT_CATEGORIES.slice(0, 6);

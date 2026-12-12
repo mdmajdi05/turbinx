@@ -8,8 +8,10 @@ import {
   CopyIcon,
   MailIcon,
 } from "@/components/common/Icons";
-import { CONTACT_CHECKLIST } from "@/data/contact";
-import { PROCUREMENT_FAQS, SITE_INFO } from "@/data/home";
+import contactData from "@/data/contact.json";
+const { CONTACT_CHECKLIST } = contactData;
+import homeData from "@/data/home.json";
+const { PROCUREMENT_FAQS, SITE_INFO } = homeData;
 
 export function ContactInfoSidebar() {
   const prefersReducedMotion = useReducedMotion();

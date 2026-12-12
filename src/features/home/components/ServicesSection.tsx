@@ -6,10 +6,10 @@ import {
   DocumentCheckIcon,
   TurbineWheelIcon,
 } from "@/components/common/Icons";
-import { SERVICES_OFFERED } from "@/data/home";
-import type { ServiceIconKey } from "@/types";
+import homeData from "@/data/home.json";
+const { SERVICES_OFFERED } = homeData;
 
-function renderServiceIcon(icon: ServiceIconKey) {
+function renderServiceIcon(icon: string) {
   const cls = "h-5 w-5";
   switch (icon) {
     case "turbine":
@@ -19,6 +19,7 @@ function renderServiceIcon(icon: ServiceIconKey) {
     case "repair":
       return <CogIcon className={cls} />;
     case "inventory":
+    default:
       return <DocumentCheckIcon className={cls} />;
   }
 }

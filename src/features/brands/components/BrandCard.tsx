@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, ShieldCheckIcon } from "@/components/common/Icons";
+import { getBrandInitials } from "@/lib/catalog";
 import type { FeaturedBrandCard } from "@/types";
 
 interface BrandCardProps {
@@ -27,11 +28,17 @@ export function BrandCard({
         </div>
 
         <div className="my-4 flex h-16 items-center justify-center px-3">
-          <Image
-            src={brand.logo}
-            alt={brand.logoAlt}
-            className="max-h-12 w-auto max-w-[180px] object-contain transition-transform duration-200 group-hover:scale-[1.04]"
-          />
+          {brand.logo ? (
+            <Image
+              src={brand.logo}
+              alt={brand.logoAlt}
+              className="max-h-12 w-auto max-w-[180px] object-contain transition-transform duration-200 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-surface-subtle text-lg font-extrabold tracking-tight text-navy transition-transform duration-200 group-hover:scale-[1.05] group-hover:border-brand/40 group-hover:text-brand">
+              {getBrandInitials(brand.name)}
+            </div>
+          )}
         </div>
       </div>
 

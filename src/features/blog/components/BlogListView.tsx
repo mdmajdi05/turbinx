@@ -10,7 +10,8 @@ import {
   ClockFastIcon,
   SearchIcon,
 } from "@/components/common/Icons";
-import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blog";
+import blogData from "@/data/blog.json";
+const { BLOG_CATEGORIES, BLOG_POSTS } = blogData;
 
 export function BlogListView() {
   const prefersReducedMotion = useReducedMotion();

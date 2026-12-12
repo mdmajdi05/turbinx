@@ -1,5 +1,6 @@
-import type { BlogPostItem } from "@/data/blog";
-import { SITE_INFO } from "@/data/home";
+import type { BlogPostItem } from "@/types";
+import homeData from "@/data/home.json";
+const { SITE_INFO } = homeData;
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { toSlug } from "@/lib/slugs";
 import type { ProductCatalogItem } from "@/types";
@@ -300,7 +301,7 @@ export function buildProductSchema(
     sku: product.id,
     description: product.summary,
     category: `${product.category} > ${product.subcategory}`,
-    image: [toAbsoluteUrl(product.image)],
+    ...(product.image ? { image: [toAbsoluteUrl(product.image)] } : {}),
     url: productUrl,
     inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },

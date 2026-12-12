@@ -5,7 +5,8 @@ import {
   MailIcon,
   TurbineWheelIcon,
 } from "@/components/common/Icons";
-import { QUOTE_BANNER_CONTENT } from "@/data/home";
+import homeData from "@/data/home.json";
+const { QUOTE_BANNER_CONTENT } = homeData;
 
 export function QuoteBannerSection() {
   return (

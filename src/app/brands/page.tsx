@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/common/JsonLd";
-import { ALL_BRAND_CARDS, TOTAL_DIRECTORY_BRANDS_COUNT } from "@/data/brands";
-import { BRANDS_EDITORIAL_FAQ } from "@/data/catalogSeo";
+import { ALL_BRAND_CARDS, TOTAL_DIRECTORY_BRANDS_COUNT } from "@/lib/catalog";
+import catalogSeoData from "@/data/catalogSeo.json";
+const { BRANDS_EDITORIAL_FAQ } = catalogSeoData;
 import { BrandsPageView } from "@/features/brands";
 import {
   buildBreadcrumbSchema,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/common/JsonLd";
-import { PROCUREMENT_FAQS } from "@/data/home";
+import homeData from "@/data/home.json";
+const { PROCUREMENT_FAQS } = homeData;
 import { ContactPageView } from "@/features/contact";
 import {
   buildBreadcrumbSchema,

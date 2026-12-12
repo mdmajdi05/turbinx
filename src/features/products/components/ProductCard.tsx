@@ -5,7 +5,8 @@ import {
   MailIcon,
   ShieldCheckIcon,
 } from "@/components/common/Icons";
-import { SITE_INFO } from "@/data/home";
+import homeData from "@/data/home.json";
+const { SITE_INFO } = homeData;
 import { toSlug } from "@/lib/slugs";
 import type { ProductCatalogItem } from "@/types";
 
@@ -46,14 +47,20 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       {/* Top Studio Thumbnail with OEM & Status Badges */}
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-slate-100">
         <Link href={productHref} className="relative block h-full w-full">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            loading={priority ? "eager" : undefined}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-          />
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              loading={priority ? "eager" : undefined}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+              Image on request
+            </span>
+          )}
         </Link>
 
         <div

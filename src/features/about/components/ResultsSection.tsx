@@ -10,7 +10,8 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/common/Icons";
-import { RESULTS_CONTENT } from "@/data/about";
+import aboutData from "@/data/about.json";
+const { RESULTS_CONTENT } = aboutData;
 
 function AnimatedMetricValue({
   target,

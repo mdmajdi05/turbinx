@@ -10,7 +10,8 @@ import {
   ShieldCheckIcon,
   StarIcon,
 } from "@/components/common/Icons";
-import { HERO_CONTENT } from "@/data/home";
+import homeData from "@/data/home.json";
+const { HERO_CONTENT } = homeData;
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
 import { QuickRfqForm } from "./QuickRfqForm";
 
@@ -208,7 +209,7 @@ export function HeroSection() {
                 1,200+ Verified Industrial Orders
               </span>
               <span aria-hidden="true">·</span>
-              <span>{TOTAL_CATALOG_PRODUCTS} Indexed Parts</span>
+              <span>{TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} Indexed Parts</span>
             </div>
           </div>
         </motion.div>

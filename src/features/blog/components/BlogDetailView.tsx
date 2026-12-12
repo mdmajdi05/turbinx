@@ -10,7 +10,7 @@ import {
   ClockFastIcon,
   ShieldCheckIcon,
 } from "@/components/common/Icons";
-import type { BlogPostItem } from "@/data/blog";
+import type { BlogPostItem } from "@/types";
 
 interface BlogDetailViewProps {
   post: BlogPostItem;

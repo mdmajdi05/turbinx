@@ -9,12 +9,10 @@ import {
   LockClosedIcon,
   MailIcon,
 } from "@/components/common/Icons";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
-import {
-  CONTACT_INTENTS,
-  URGENCY_LEVELS,
-  type ContactIntentId,
-} from "@/data/contact";
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
+import type { ContactIntentId } from "@/types";
+import contactData from "@/data/contact.json";
+const { CONTACT_INTENTS, URGENCY_LEVELS } = contactData;
 
 interface ContactFormState {
   fullName: string;
@@ -108,7 +106,7 @@ export function ContactDeskForm() {
               <button
                 key={intent.id}
                 type="button"
-                onClick={() => setIntentId(intent.id)}
+                onClick={() => setIntentId(intent.id as ContactIntentId)}
                 className={`relative cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition ${
                   active
                     ? "text-white"

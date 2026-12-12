@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { CatalogEditorialFaqSection } from "@/components/common/CatalogEditorialFaqSection";
 import { ArrowRightIcon, ShieldCheckIcon } from "@/components/common/Icons";
-import {
-  getBrandPageEditorialFaq,
-  type CatalogEditorialFaqData,
-} from "@/data/catalogSeo";
+import type { CatalogEditorialFaqData } from "@/types";
+import { getBrandPageEditorialFaq } from "@/lib/catalog";
 import { ProductsPageView } from "@/features/products";
-import type { FeaturedBrandCard } from "@/types";
+import type { CatalogQueryResult, FeaturedBrandCard } from "@/types";
 
 interface BrandDetailViewProps {
   brandName: string;
@@ -15,6 +13,7 @@ interface BrandDetailViewProps {
   partsCountLabel: string;
   groupTitle: string;
   featuredBrand?: FeaturedBrandCard;
+  initialCatalog: CatalogQueryResult;
   hasIndexedProducts: boolean;
   editorialFaq?: CatalogEditorialFaqData;
 }
@@ -25,6 +24,7 @@ export function BrandDetailView({
   partsCountLabel,
   groupTitle,
   featuredBrand,
+  initialCatalog,
   hasIndexedProducts,
   editorialFaq,
 }: BrandDetailViewProps) {
@@ -58,7 +58,7 @@ export function BrandDetailView({
 
           <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="flex items-start gap-5">
-              {featuredBrand ? (
+              {featuredBrand?.logo ? (
                 <div className="flex h-20 w-36 shrink-0 items-center justify-center rounded-2xl border border-line bg-white p-3 shadow-2xs">
                   <Image
                     src={featuredBrand.logo}
@@ -109,6 +109,7 @@ export function BrandDetailView({
       {/* Filtered Catalogue for Brand (or Direct Sourcing Prompt) */}
       {hasIndexedProducts ? (
         <ProductsPageView
+          initialCatalog={initialCatalog}
           initialOem={brandName}
           showHeader={false}
         />

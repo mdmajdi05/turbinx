@@ -1,0 +1,1028 @@
+[
+  {
+    "name": "GE",
+    "slug": "ge",
+    "group": "Turbines & Power Generation",
+    "count": 38006,
+    "categories": [
+      "Turbine Parts",
+      "Seals, Filters & Consumables",
+      "Instrumentation",
+      "Piping & Fittings",
+      "Automation & Controls",
+      "Mechanical Power Transmission",
+      "Valves & Actuators",
+      "Electrical & Motors",
+      "Compressors & Pumps"
+    ],
+    "aliases": [
+      "GE Aviation",
+      "GE Digital / GE Vernova",
+      "GE Power",
+      "GE Power Services"
+    ],
+    "appCounts": {
+      "app1": 38006,
+      "app2": 37106
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "L250-2369F",
+      "L250-1544A",
+      "L250-1645F",
+      "LM2K-5362B"
+    ],
+    "description": "Genuine and OEM-equivalent GE spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Flender",
+    "slug": "flender",
+    "group": "Rotating Equipment",
+    "count": 4563,
+    "categories": [
+      "Mechanical Power Transmission",
+      "Turbine Parts",
+      "Seals, Filters & Consumables",
+      "Piping & Fittings",
+      "Electrical & Motors",
+      "Compressors & Pumps",
+      "Instrumentation",
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 4563,
+      "app2": 4563
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "AA51DA",
+      "75A098-3",
+      "4587523-040",
+      "CONVEYOR"
+    ],
+    "description": "Genuine and OEM-equivalent Flender spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Pratt & Whitney",
+    "slug": "pratt-whitney",
+    "group": "Turbines & Power Generation",
+    "count": 3227,
+    "categories": [
+      "Turbine Parts",
+      "Seals, Filters & Consumables",
+      "Piping & Fittings",
+      "Valves & Actuators",
+      "Instrumentation",
+      "Mechanical Power Transmission",
+      "Automation & Controls",
+      "Electrical & Motors",
+      "Compressors & Pumps"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 3227,
+      "app2": 3227
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "02101SP001",
+      "10-353875-4 W",
+      "1044024",
+      "1044112"
+    ],
+    "description": "Genuine and OEM-equivalent Pratt & Whitney spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Honeywell",
+    "slug": "honeywell",
+    "group": "Instrumentation & Monitoring",
+    "count": 1984,
+    "categories": [
+      "Instrumentation",
+      "Automation & Controls",
+      "Valves & Actuators",
+      "Electrical & Motors"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1984,
+      "app2": 1984
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "HONEYWELL",
+      "HONNEYWELL",
+      "XC5010B2",
+      "S4-710"
+    ],
+    "description": "Genuine and OEM-equivalent Honeywell spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "ABB",
+    "slug": "abb",
+    "group": "Automation & Controls",
+    "count": 1901,
+    "categories": [
+      "Automation & Controls",
+      "Valves & Actuators",
+      "Electrical & Motors",
+      "Instrumentation",
+      "Mechanical Power Transmission",
+      "Piping & Fittings",
+      "Seals, Filters & Consumables"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1901,
+      "app2": 1901
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "V18348.10.1.1.3.2.1.1.1.1.0.CF3",
+      "IV-1NPTF",
+      "V18345-1021151001",
+      "V18345-1020521001"
+    ],
+    "description": "Genuine and OEM-equivalent ABB spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Woodward",
+    "slug": "woodward",
+    "group": "Automation & Controls",
+    "count": 883,
+    "categories": [
+      "Automation & Controls",
+      "Valves & Actuators",
+      "Instrumentation",
+      "Electrical & Motors",
+      "Seals, Filters & Consumables",
+      "Mechanical Power Transmission",
+      "Piping & Fittings",
+      "Compressors & Pumps",
+      "Turbine Parts"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 883,
+      "app2": 883
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "B9904-041",
+      "L9904-041",
+      "9904-937",
+      "5441-671"
+    ],
+    "description": "Genuine and OEM-equivalent Woodward spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Various",
+    "slug": "various",
+    "group": "Turbines & Power Generation",
+    "count": 800,
+    "categories": [],
+    "aliases": [],
+    "appCounts": {
+      "app1": 800,
+      "app2": 0
+    },
+    "apps": [
+      "app1"
+    ],
+    "verifiedMpns": [
+      "HOT-8473F",
+      "HOT-7440F",
+      "HOT-8990C",
+      "STK-1276C"
+    ],
+    "description": "Turbine spare parts across multiple manufacturers, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Allen-Bradley",
+    "slug": "allen-bradley",
+    "group": "Automation & Controls",
+    "count": 706,
+    "categories": [
+      "Automation & Controls",
+      "Electrical & Motors",
+      "Turbine Parts",
+      "Instrumentation",
+      "Piping & Fittings"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 706,
+      "app2": 706
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "1746-FI04V",
+      "1769-IF8",
+      "1761-L32BWA",
+      "825-P"
+    ],
+    "description": "Genuine and OEM-equivalent Allen-Bradley spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "AMETEK",
+    "slug": "ametek",
+    "group": "Instrumentation & Monitoring",
+    "count": 565,
+    "categories": [
+      "Automation & Controls",
+      "Seals, Filters & Consumables",
+      "Instrumentation",
+      "Electrical & Motors",
+      "Valves & Actuators",
+      "Piping & Fittings",
+      "Mechanical Power Transmission",
+      "Compressors & Pumps"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 565,
+      "app2": 565
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "05SLA",
+      "05SLB",
+      "07030JE",
+      "07031JE"
+    ],
+    "description": "Genuine and OEM-equivalent AMETEK spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Milton Roy",
+    "slug": "milton-roy",
+    "group": "Rotating Equipment",
+    "count": 539,
+    "categories": [
+      "Compressors & Pumps",
+      "Mechanical Power Transmission",
+      "Valves & Actuators",
+      "Piping & Fittings",
+      "Seals, Filters & Consumables",
+      "Turbine Parts",
+      "Electrical & Motors",
+      "Automation & Controls",
+      "Instrumentation"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 539,
+      "app2": 539
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "GM0120PQ1MNN",
+      "RB070S067X1MNN",
+      "2980005175N",
+      "PARTS-WS"
+    ],
+    "description": "Genuine and OEM-equivalent Milton Roy spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Bently Nevada",
+    "slug": "bently-nevada",
+    "group": "Instrumentation & Monitoring",
+    "count": 429,
+    "categories": [
+      "Instrumentation",
+      "Turbine Parts",
+      "Valves & Actuators",
+      "Automation & Controls",
+      "Compressors & Pumps",
+      "Electrical & Motors",
+      "Seals, Filters & Consumables",
+      "Mechanical Power Transmission"
+    ],
+    "aliases": [
+      "Bently Nevada (Baker Hughes)"
+    ],
+    "appCounts": {
+      "app1": 429,
+      "app2": 329
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "BNT-1372C",
+      "BNT-7673C",
+      "BNT-7662F",
+      "BNT-2453C"
+    ],
+    "description": "Genuine and OEM-equivalent Bently Nevada spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Atlas Copco",
+    "slug": "atlas-copco",
+    "group": "Rotating Equipment",
+    "count": 426,
+    "categories": [
+      "Compressors & Pumps",
+      "Seals, Filters & Consumables",
+      "Valves & Actuators",
+      "Instrumentation",
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 426,
+      "app2": 426
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "1616543900",
+      "COMPRESSOR",
+      "1901000056",
+      "1900071032"
+    ],
+    "description": "Genuine and OEM-equivalent Atlas Copco spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Swagelok",
+    "slug": "swagelok",
+    "group": "Valves & Flow Control",
+    "count": 293,
+    "categories": [
+      "Piping & Fittings",
+      "Valves & Actuators",
+      "Seals, Filters & Consumables",
+      "Instrumentation",
+      "Mechanical Power Transmission",
+      "Turbine Parts",
+      "Compressors & Pumps"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 293,
+      "app2": 293
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "SS-6NBS6-G",
+      "SS-6NBS6G",
+      "1VS4",
+      "SS-400-1-6"
+    ],
+    "description": "Genuine and OEM-equivalent Swagelok spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "AI-Tek",
+    "slug": "ai-tek",
+    "group": "Instrumentation & Monitoring",
+    "count": 286,
+    "categories": [
+      "Automation & Controls",
+      "Instrumentation",
+      "Mechanical Power Transmission",
+      "Electrical & Motors"
+    ],
+    "aliases": [
+      "AI-Tek Instruments"
+    ],
+    "appCounts": {
+      "app1": 286,
+      "app2": 286
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "70085-1010-001",
+      "70085-1010-408",
+      "H1512-002",
+      "H1522-007"
+    ],
+    "description": "Genuine and OEM-equivalent AI-Tek spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Siemens",
+    "slug": "siemens",
+    "group": "Turbines & Power Generation",
+    "count": 218,
+    "categories": [
+      "Turbine Parts",
+      "Electrical & Motors",
+      "Automation & Controls",
+      "Valves & Actuators",
+      "Instrumentation",
+      "Mechanical Power Transmission",
+      "Compressors & Pumps",
+      "Piping & Fittings"
+    ],
+    "aliases": [
+      "Siemens Energy"
+    ],
+    "appCounts": {
+      "app1": 218,
+      "app2": 118
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "SIE-2047B",
+      "SGA-7155B",
+      "SGT-9254B",
+      "SGT-5310B"
+    ],
+    "description": "Genuine and OEM-equivalent Siemens spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Chint",
+    "slug": "chint",
+    "group": "Electrical & Motors",
+    "count": 171,
+    "categories": [
+      "Electrical & Motors",
+      "Automation & Controls",
+      "Instrumentation"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 171,
+      "app2": 171
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "JS14P",
+      "CU50",
+      "0-300V",
+      "NZ7-400S/3400YAX"
+    ],
+    "description": "Genuine and OEM-equivalent Chint spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "ITT Goulds",
+    "slug": "itt-goulds",
+    "group": "Rotating Equipment",
+    "count": 116,
+    "categories": [
+      "Compressors & Pumps",
+      "Mechanical Power Transmission",
+      "Seals, Filters & Consumables",
+      "Electrical & Motors"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 116,
+      "app2": 116
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "100.1/3-S211-9002",
+      "15SV06F055",
+      "D00296B011212",
+      "D00247A01"
+    ],
+    "description": "Genuine and OEM-equivalent ITT Goulds spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Metso",
+    "slug": "metso",
+    "group": "Valves & Flow Control",
+    "count": 114,
+    "categories": [
+      "Valves & Actuators",
+      "Instrumentation",
+      "Mechanical Power Transmission"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 114,
+      "app2": 114
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "250517",
+      "9479-BY",
+      "4CB2236TTB1",
+      "Q-RECA16UUUYT"
+    ],
+    "description": "Genuine and OEM-equivalent Metso spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Alstom",
+    "slug": "alstom",
+    "group": "Turbines & Power Generation",
+    "count": 100,
+    "categories": [],
+    "aliases": [
+      "Alstom Power"
+    ],
+    "appCounts": {
+      "app1": 100,
+      "app2": 0
+    },
+    "apps": [
+      "app1"
+    ],
+    "verifiedMpns": [
+      "ALM-2129E",
+      "ALT-2189B",
+      "ALT-6794D",
+      "ALT-4816E"
+    ],
+    "description": "Genuine and OEM-equivalent Alstom spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Solar Turbines",
+    "slug": "solar-turbines",
+    "group": "Turbines & Power Generation",
+    "count": 100,
+    "categories": [],
+    "aliases": [
+      "Solar Turbines (CAT)"
+    ],
+    "appCounts": {
+      "app1": 100,
+      "app2": 0
+    },
+    "apps": [
+      "app1"
+    ],
+    "verifiedMpns": [
+      "STM-7869B",
+      "STR-1635B",
+      "SOL-3236D",
+      "STM-1414C"
+    ],
+    "description": "Genuine and OEM-equivalent Solar Turbines spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Ansaldo Energia",
+    "slug": "ansaldo-energia",
+    "group": "Turbines & Power Generation",
+    "count": 99,
+    "categories": [],
+    "aliases": [],
+    "appCounts": {
+      "app1": 99,
+      "app2": 0
+    },
+    "apps": [
+      "app1"
+    ],
+    "verifiedMpns": [
+      "AEV-9578C",
+      "AEV-5878B",
+      "AND-1742A",
+      "AEV-2153F"
+    ],
+    "description": "Genuine and OEM-equivalent Ansaldo Energia spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Allweiler",
+    "slug": "allweiler",
+    "group": "Rotating Equipment",
+    "count": 87,
+    "categories": [
+      "Compressors & Pumps",
+      "Mechanical Power Transmission"
+    ],
+    "aliases": [
+      "Circor"
+    ],
+    "appCounts": {
+      "app1": 87,
+      "app2": 87
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "AE-ZD Series",
+      "AE.H-ID Series",
+      "AE.N-ID Series",
+      "AE.N-RG Series"
+    ],
+    "description": "Genuine and OEM-equivalent Allweiler spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Baldor",
+    "slug": "baldor",
+    "group": "Electrical & Motors",
+    "count": 79,
+    "categories": [
+      "Electrical & Motors",
+      "Seals, Filters & Consumables",
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 79,
+      "app2": 79
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "ABB-BALDOR-06F228W191G1",
+      "EM3710T",
+      "02KA846003",
+      "VL3507"
+    ],
+    "description": "Genuine and OEM-equivalent Baldor spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Gutor",
+    "slug": "gutor",
+    "group": "Automation & Controls",
+    "count": 66,
+    "categories": [
+      "Electrical & Motors",
+      "Automation & Controls",
+      "Seals, Filters & Consumables",
+      "Instrumentation"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 66,
+      "app2": 66
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "0P0010",
+      "0P6278B",
+      "0P2446",
+      "SPARES-WS"
+    ],
+    "description": "Genuine and OEM-equivalent Gutor spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "GE Fanuc",
+    "slug": "ge-fanuc",
+    "group": "Automation & Controls",
+    "count": 45,
+    "categories": [
+      "Automation & Controls",
+      "Instrumentation"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 45,
+      "app2": 45
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "IC670ALG621",
+      "IC697BEM731",
+      "CR306C002ACDT",
+      "IS2OOTPROS1C"
+    ],
+    "description": "Genuine and OEM-equivalent GE Fanuc spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Qualitrol",
+    "slug": "qualitrol",
+    "group": "Instrumentation & Monitoring",
+    "count": 43,
+    "categories": [
+      "Instrumentation",
+      "Valves & Actuators",
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 43,
+      "app2": 43
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "LPRD00-00042960",
+      "213-006-01",
+      "208-003-01",
+      "208-002-05"
+    ],
+    "description": "Genuine and OEM-equivalent Qualitrol spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Rosemount",
+    "slug": "rosemount",
+    "group": "Instrumentation & Monitoring",
+    "count": 39,
+    "categories": [
+      "Instrumentation",
+      "Turbine Parts",
+      "Compressors & Pumps"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 39,
+      "app2": 39
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "305136",
+      "305193052",
+      "3051CA",
+      "3051CA4A02A1AE5H2B2DFA022"
+    ],
+    "description": "Genuine and OEM-equivalent Rosemount spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Fanuc",
+    "slug": "fanuc",
+    "group": "Automation & Controls",
+    "count": 30,
+    "categories": [
+      "Turbine Parts",
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 30,
+      "app2": 30
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "HE693THM809-C",
+      "IC200ACC200",
+      "IC200PNS001CA",
+      "IC693ALG442"
+    ],
+    "description": "Genuine and OEM-equivalent Fanuc spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Aerodyne Controls",
+    "slug": "aerodyne-controls",
+    "group": "Valves & Flow Control",
+    "count": 23,
+    "categories": [
+      "Piping & Fittings",
+      "Compressors & Pumps",
+      "Automation & Controls"
+    ],
+    "aliases": [
+      "Circor"
+    ],
+    "appCounts": {
+      "app1": 23,
+      "app2": 23
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "SE50171-X",
+      "SE50676-X",
+      "SE50878-X",
+      "SE51058-X"
+    ],
+    "description": "Genuine and OEM-equivalent Aerodyne Controls spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Panametrics",
+    "slug": "panametrics",
+    "group": "Instrumentation & Monitoring",
+    "count": 19,
+    "categories": [
+      "Instrumentation",
+      "Piping & Fittings"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 19,
+      "app2": 19
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "AT868",
+      "GF-868-2-3EX-20424-22-0-0",
+      "703-1141-03",
+      "GM868-1-3EX-10414-22-0"
+    ],
+    "description": "Genuine and OEM-equivalent Panametrics spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Leslie Controls",
+    "slug": "leslie-controls",
+    "group": "Valves & Flow Control",
+    "count": 6,
+    "categories": [
+      "Valves & Actuators"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 6,
+      "app2": 6
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "91600627P026",
+      "314A5265P001",
+      "336A2423P001",
+      "3315VSC788DCLCS"
+    ],
+    "description": "Genuine and OEM-equivalent Leslie Controls spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "AAF",
+    "slug": "aaf",
+    "group": "Rotating Equipment",
+    "count": 4,
+    "categories": [
+      "Seals, Filters & Consumables"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 4,
+      "app2": 4
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "159-858-880",
+      "216A4373P0001",
+      "2279498502",
+      "DV95"
+    ],
+    "description": "Genuine and OEM-equivalent AAF spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Jamesbury",
+    "slug": "jamesbury",
+    "group": "Valves & Flow Control",
+    "count": 2,
+    "categories": [
+      "Valves & Actuators"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 2,
+      "app2": 2
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "AM150FD-2236TT/EJX",
+      "298A7785P002"
+    ],
+    "description": "Genuine and OEM-equivalent Jamesbury spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Airpax",
+    "slug": "airpax",
+    "group": "Instrumentation & Monitoring",
+    "count": 1,
+    "categories": [
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1,
+      "app2": 1
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "T77430 NOS"
+    ],
+    "description": "Genuine and OEM-equivalent Airpax spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Dynalco",
+    "slug": "dynalco",
+    "group": "Instrumentation & Monitoring",
+    "count": 1,
+    "categories": [
+      "Instrumentation"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1,
+      "app2": 1
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "PMT557OAT"
+    ],
+    "description": "Genuine and OEM-equivalent Dynalco spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Vicor",
+    "slug": "vicor",
+    "group": "Automation & Controls",
+    "count": 1,
+    "categories": [
+      "Automation & Controls"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1,
+      "app2": 1
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "V1-M52-CQ"
+    ],
+    "description": "Genuine and OEM-equivalent Vicor spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  },
+  {
+    "name": "Zenith Pumps",
+    "slug": "zenith-pumps",
+    "group": "Rotating Equipment",
+    "count": 1,
+    "categories": [
+      "Compressors & Pumps"
+    ],
+    "aliases": [],
+    "appCounts": {
+      "app1": 1,
+      "app2": 1
+    },
+    "apps": [
+      "app1",
+      "app2"
+    ],
+    "verifiedMpns": [
+      "BPB-391-2.92-00"
+    ],
+    "description": "Genuine and OEM-equivalent Zenith Pumps spare parts for gas turbines, compressors and industrial plant, sourced and verified by TurbinX."
+  }
+]

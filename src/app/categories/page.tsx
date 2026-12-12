@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/common/JsonLd";
-import { CATEGORIES_EDITORIAL_FAQ } from "@/data/catalogSeo";
-import { PRODUCT_CATEGORIES } from "@/data/categories";
+import catalogSeoData from "@/data/catalogSeo.json";
+const { CATEGORIES_EDITORIAL_FAQ } = catalogSeoData;
+import { PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { CategoriesPageView } from "@/features/categories";
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
 import {
@@ -11,7 +12,7 @@ import {
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
-const DESCRIPTION = `Browse all ${PRODUCT_CATEGORIES.length} TurbinX industrial system categories (${TOTAL_CATALOG_PRODUCTS} indexed parts) including turbine parts, compressors, valves, automation controls, and instrumentation.`;
+const DESCRIPTION = `Browse all ${PRODUCT_CATEGORIES.length} TurbinX industrial system categories (${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} indexed parts) including turbine parts, compressors, valves, automation controls, and instrumentation.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "System Categories",
