@@ -16,6 +16,11 @@ import {
   buildProductSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildProductMetaDescription,
+  buildProductMetaTitle,
+  buildSubcategoryHref,
+} from "@/lib/productSeo";
 
 export function generateStaticParams() {
   return FEATURED_PRODUCTS.map((product) => ({
@@ -40,9 +45,10 @@ export async function generateMetadata({
   }
 
   const { product } = resolved;
+  const description = buildProductMetaDescription(product);
   return buildPageMetadata({
-    title: `${product.oem} ${product.partNumber} ${product.title}`,
-    description: product.summary,
+    title: buildProductMetaTitle(product),
+    description,
     path: `/products/${product.id}`,
     image: product.image ?? undefined,
     keywords: [
@@ -85,7 +91,11 @@ async function ProductDetailContent({
             { name: "Products", path: "/products" },
             { name: product.category, path: `/category/${product.categorySlug}` },
             {
-              name: `${product.oem} ${product.partNumber}`,
+              name: product.subcategory,
+              path: buildSubcategoryHref(product.subcategory),
+            },
+            {
+              name: product.partNumber,
               path: `/products/${product.id}`,
             },
           ]),

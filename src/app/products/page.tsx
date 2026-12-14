@@ -15,6 +15,7 @@ import {
   buildFaqSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildProductDisplayName } from "@/lib/productSeo";
 
 const DESCRIPTION = `Explore ${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} verified gas turbine parts, compressors, valves, automation controls, instrumentation, and MRO hardware across ${PRODUCT_CATEGORIES.length} categories from TurbinX.`;
 
@@ -48,7 +49,7 @@ export default function ProductsPage() {
             description: DESCRIPTION,
             path: "/products",
             items: FEATURED_PRODUCTS.slice(0, 24).map((p) => ({
-              name: `${p.oem} ${p.partNumber} ${p.title}`,
+              name: buildProductDisplayName(p),
               path: `/products/${p.id}`,
             })),
           }),

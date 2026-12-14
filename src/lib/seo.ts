@@ -16,6 +16,7 @@ export const BING_SITE_VERIFICATION =
   "49F1D9786DD0EE7E989DEA3F617D7A53";
 
 export const DEFAULT_OG_IMAGE = "/opengraph-image.png";
+export const TWITTER_HANDLE = "@TurbinX1";
 
 export const ROOT_DESCRIPTION =
   "Precision gas turbine, compressor, automation, valve, instrumentation, and industrial spare parts quoted to exact OEM part number with worldwide export coordination.";
@@ -81,11 +82,16 @@ export function buildPageMetadata({
         {
           url: ogImage,
           alt: fullTitle,
+          ...(ogImage === DEFAULT_OG_IMAGE
+            ? { width: 1200, height: 630 }
+            : {}),
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
+      site: TWITTER_HANDLE,
+      creator: TWITTER_HANDLE,
       title: fullTitle,
       description,
       images: [ogImage],

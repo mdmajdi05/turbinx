@@ -43,6 +43,7 @@ import {
   TOTAL_CATALOG_PRODUCTS,
 } from "@/lib/catalogStats";
 import { toSlug } from "@/lib/slugs";
+import { buildSubcategoryHref } from "@/lib/productSeo";
 import type {
   BrandDirectoryGroup,
   CatalogEditorialFaqData,
@@ -422,7 +423,7 @@ export function getProductPageEditorialFaq(
   product: ProductCatalogItem,
 ): CatalogEditorialFaqData {
   const brandSlug = toSlug(product.oem);
-  const subSlug = toSlug(product.subcategory);
+  const subcategoryHref = buildSubcategoryHref(product.subcategory);
 
   return {
     badge: `QUOTING ${product.oem.toUpperCase()} · ${product.partNumber}`,
@@ -442,7 +443,7 @@ export function getProductPageEditorialFaq(
     secondaryLink: { label: `All ${product.oem} Parts`, href: `/brands/${brandSlug}` },
     quickLinks: [
       { label: product.category, href: `/category/${product.categorySlug}` },
-      { label: product.subcategory, href: `/category/${subSlug}` },
+      { label: product.subcategory, href: subcategoryHref },
       { label: "Technical Guides", href: "/blog" },
       { label: "Contact Desk", href: "/contact" },
     ],

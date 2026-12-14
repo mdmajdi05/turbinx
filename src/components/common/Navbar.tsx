@@ -22,8 +22,8 @@ import {
   ChevronDownIcon,
   CloseIcon,
   MenuIcon,
-  TurbinxBrandLogo,
 } from "./Icons";
+import { TurbinxLogo } from "./Logo";
 
 const LEADING_DROPDOWN_BRANDS = FEATURED_BRAND_CARDS.slice(0, 9);
 
@@ -96,7 +96,7 @@ export function Navbar() {
             }}
             className="group flex items-center gap-3"
           >
-            <TurbinxBrandLogo variant="light" idPrefix="tx-nav" />
+            <TurbinxLogo variant="light" eager />
           </Link>
 
           <nav

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CatalogEditorialFaqSection } from "@/components/common/CatalogEditorialFaqSection";
@@ -54,6 +54,24 @@ function buildPageNumbers(current: number, total: number): (number | "dots")[] {
   return pages;
 }
 
+/**
+ * Reads deep-linkable filters without suspending the whole catalogue view.
+ * The catalogue itself (H1 + first page of cards) stays in the static HTML.
+ */
+function SearchParamSync({
+  onChange,
+}: {
+  onChange: (params: URLSearchParams) => void;
+}) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    onChange(new URLSearchParams(searchParams.toString()));
+  }, [onChange, searchParams]);
+
+  return null;
+}
+
 export function ProductsPageView({
   initialCatalog,
   initialCategorySlug = "all",
@@ -68,14 +86,12 @@ export function ProductsPageView({
 }: ProductsPageViewProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const gridTopRef = useRef<HTMLDivElement | null>(null);
 
   const lockedToBrand = !showHeader && initialOem !== "all";
-  const initialQuery = searchParams.get("q") ?? "";
 
-  const [query, setQuery] = useState(initialQuery);
-  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
+  const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(initialCategorySlug);
   const [selectedSubcategory, setSelectedSubcategory] =
     useState(initialSubcategory);
@@ -89,6 +105,51 @@ export function ProductsPageView({
   const [catalog, setCatalog] = useState<CatalogQueryResult>(initialCatalog);
   const [isLoading, setIsLoading] = useState(false);
   const isInitialMountRef = useRef(true);
+
+  const syncFromSearchParams = useCallback(
+    (params: URLSearchParams) => {
+      const paramQuery = params.get("q") ?? "";
+      if (paramQuery) {
+        setQuery(paramQuery);
+        setDebouncedQuery(paramQuery);
+      }
+
+      const paramCategory = params.get("category");
+      if (paramCategory && !lockedToBrand) {
+        setSelectedCategory(paramCategory);
+      }
+
+      const paramSubcategory = params.get("subcategory");
+      if (paramSubcategory) {
+        setSelectedSubcategory(paramSubcategory);
+      }
+
+      const paramOem = params.get("oem");
+      if (paramOem && !lockedToBrand) {
+        setSelectedOem(paramOem);
+      }
+
+      const paramCondition = params.get("condition");
+      if (paramCondition) {
+        setSelectedCondition(paramCondition);
+      }
+
+      const paramSort = params.get("sort");
+      if (
+        paramSort === "partNumber" ||
+        paramSort === "title" ||
+        paramSort === "oem"
+      ) {
+        setSortBy(paramSort);
+      }
+
+      const paramPage = Number.parseInt(params.get("page") ?? "1", 10);
+      if (!Number.isNaN(paramPage) && paramPage > 1) {
+        setPage(paramPage);
+      }
+    },
+    [lockedToBrand],
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -175,10 +236,66 @@ export function ProductsPageView({
     return scopedOems.filter(([name]) => name.toLowerCase().includes(t));
   }, [scopedOems, oemFilterText]);
 
-  function handleCategoryChange(slug: string) {
+  function buildFilterHref(
+    overrides: {
+      subcategory?: string;
+      oem?: string;
+      condition?: string;
+      sort?: SortMode;
+      page?: number;
+    } = {},
+  ): string {
+    const nextSubcategory = overrides.subcategory ?? selectedSubcategory;
+    const nextOem = overrides.oem ?? selectedOem;
+    const nextCondition = overrides.condition ?? selectedCondition;
+    const nextSort = overrides.sort ?? sortBy;
+    const nextPage = overrides.page ?? 1;
+
+    const params = new URLSearchParams();
+    if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
+    if (nextSubcategory !== "all") params.set("subcategory", nextSubcategory);
+    if (!lockedToBrand && nextOem !== "all") params.set("oem", nextOem);
+    if (nextCondition !== "all") params.set("condition", nextCondition);
+    if (nextSort !== "default") params.set("sort", nextSort);
+    if (nextPage > 1) params.set("page", String(nextPage));
+    if (!pathname.startsWith("/category/") && selectedCategory !== "all") {
+      params.set("category", selectedCategory);
+    }
+
+    const qs = params.toString();
+    return qs ? `${pathname}?${qs}` : pathname;
+  }
+
+  function applyFilterState(overrides: {
+    subcategory?: string;
+    oem?: string;
+    condition?: string;
+    sort?: SortMode;
+    page?: number;
+  }) {
+    if (overrides.subcategory !== undefined) {
+      setSelectedSubcategory(overrides.subcategory);
+    }
+    if (overrides.oem !== undefined) setSelectedOem(overrides.oem);
+    if (overrides.condition !== undefined) {
+      setSelectedCondition(overrides.condition);
+    }
+    if (overrides.sort !== undefined) setSortBy(overrides.sort);
+    setPage(overrides.page ?? 1);
+
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", buildFilterHref(overrides));
+    }
+  }
+
+  function prepareCategorySelection(slug: string) {
     setSelectedCategory(slug);
     setSelectedSubcategory("all");
     setPage(1);
+  }
+
+  function handleCategoryChange(slug: string) {
+    prepareCategorySelection(slug);
 
     if (!showHeader) return;
     if (slug === "all") {
@@ -192,9 +309,7 @@ export function ProductsPageView({
   }
 
   function handleOemSelect(oem: string) {
-    setSelectedOem(oem);
-    setSelectedCondition("all");
-    setPage(1);
+    applyFilterState({ oem, condition: "all" });
   }
 
   function handlePageChange(nextPage: number) {
@@ -202,6 +317,9 @@ export function ProductsPageView({
       return;
     }
     setPage(nextPage);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", buildFilterHref({ page: nextPage }));
+    }
     gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -220,6 +338,8 @@ export function ProductsPageView({
 
     if (showHeader && pathname.startsWith("/category/")) {
       router.push("/products");
+    } else if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", pathname);
     }
   }
 
@@ -240,6 +360,9 @@ export function ProductsPageView({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SearchParamSync onChange={syncFromSearchParams} />
+      </Suspense>
       <section className="bg-surface-subtle py-10 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {showHeader && (
@@ -281,11 +404,11 @@ export function ProductsPageView({
                 {/* Subcategory Filter Pills on Category pages */}
                 {activeCategoryObj && subcategoryCounts.length > 0 && (
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedSubcategory("all");
-                        setPage(1);
+                    <Link
+                      href={buildFilterHref({ subcategory: "all" })}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        applyFilterState({ subcategory: "all" });
                       }}
                       className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                         selectedSubcategory === "all"
@@ -296,16 +419,16 @@ export function ProductsPageView({
                       All {activeCategoryObj.title} (
                       {(categoryCountMap[activeCategoryObj.slug] ?? 0).toLocaleString("en-US")}
                       )
-                    </button>
+                    </Link>
                     {subcategoryCounts.map((sub) => {
                       const isCurrentSub = selectedSubcategory === sub.name;
                       return (
-                        <button
+                        <Link
                           key={sub.name}
-                          type="button"
-                          onClick={() => {
-                            setSelectedSubcategory(sub.name);
-                            setPage(1);
+                          href={buildFilterHref({ subcategory: sub.name })}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            applyFilterState({ subcategory: sub.name });
                           }}
                           className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                             isCurrentSub
@@ -314,7 +437,7 @@ export function ProductsPageView({
                           }`}
                         >
                           {sub.name} ({sub.count.toLocaleString("en-US")})
-                        </button>
+                        </Link>
                       );
                     })}
                   </div>
@@ -423,52 +546,92 @@ export function ProductsPageView({
                   </h3>
                   <ul className="mt-2.5 max-h-64 space-y-1 overflow-y-auto pr-1">
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => handleCategoryChange("all")}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition ${
-                          selectedCategory === "all"
-                            ? "bg-brand font-semibold text-white shadow-2xs"
-                            : "font-medium text-body hover:bg-surface-subtle hover:text-navy"
-                        }`}
-                      >
-                        <span>All Categories</span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                      {showHeader ? (
+                        <Link
+                          href="/products"
+                          onClick={() => prepareCategorySelection("all")}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition ${
                             selectedCategory === "all"
-                              ? "bg-white/20 text-white"
-                              : "bg-slate-100 text-muted"
+                              ? "bg-brand font-semibold text-white shadow-2xs"
+                              : "font-medium text-body hover:bg-surface-subtle hover:text-navy"
                           }`}
                         >
-                          {totalCategoryScopedProducts.toLocaleString("en-US")}
-                        </span>
-                      </button>
+                          <span>All Categories</span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                              selectedCategory === "all"
+                                ? "bg-white/20 text-white"
+                                : "bg-slate-100 text-muted"
+                            }`}
+                          >
+                            {totalCategoryScopedProducts.toLocaleString("en-US")}
+                          </span>
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleCategoryChange("all")}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition ${
+                            selectedCategory === "all"
+                              ? "bg-brand font-semibold text-white shadow-2xs"
+                              : "font-medium text-body hover:bg-surface-subtle hover:text-navy"
+                          }`}
+                        >
+                          <span>All Categories</span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                              selectedCategory === "all"
+                                ? "bg-white/20 text-white"
+                                : "bg-slate-100 text-muted"
+                            }`}
+                          >
+                            {totalCategoryScopedProducts.toLocaleString("en-US")}
+                          </span>
+                        </button>
+                      )}
                     </li>
                     {sidebarCategories.map((cat) => {
                       const active = selectedCategory === cat.slug;
                       const count = categoryCountMap[cat.slug] ?? 0;
-                      return (
-                        <li key={cat.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleCategoryChange(cat.slug)}
-                            className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition ${
+                      const itemClassName = `flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition ${
+                        active
+                          ? "bg-brand font-semibold text-white shadow-2xs"
+                          : "font-medium text-body hover:bg-surface-subtle hover:text-navy"
+                      }`;
+                      const itemContent = (
+                        <>
+                          <span className="truncate">{cat.title}</span>
+                          <span
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
                               active
-                                ? "bg-brand font-semibold text-white shadow-2xs"
-                                : "font-medium text-body hover:bg-surface-subtle hover:text-navy"
+                                ? "bg-white/20 text-white"
+                                : "bg-slate-100 text-muted"
                             }`}
                           >
-                            <span className="truncate">{cat.title}</span>
-                            <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums ${
-                                active
-                                  ? "bg-white/20 text-white"
-                                  : "bg-slate-100 text-muted"
-                              }`}
+                            {count.toLocaleString("en-US")}
+                          </span>
+                        </>
+                      );
+
+                      return (
+                        <li key={cat.id}>
+                          {showHeader ? (
+                            <Link
+                              href={`/category/${cat.slug}`}
+                              onClick={() => prepareCategorySelection(cat.slug)}
+                              className={itemClassName}
                             >
-                              {count.toLocaleString("en-US")}
-                            </span>
-                          </button>
+                              {itemContent}
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleCategoryChange(cat.slug)}
+                              className={itemClassName}
+                            >
+                              {itemContent}
+                            </button>
+                          )}
                         </li>
                       );
                     })}
@@ -483,11 +646,11 @@ export function ProductsPageView({
                     </h3>
                     <ul className="mt-2.5 max-h-56 space-y-1 overflow-y-auto pr-1">
                       <li>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedSubcategory("all");
-                            setPage(1);
+                        <Link
+                          href={buildFilterHref({ subcategory: "all" })}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            applyFilterState({ subcategory: "all" });
                           }}
                           className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                             selectedSubcategory === "all"
@@ -508,17 +671,17 @@ export function ProductsPageView({
                               : 0
                             ).toLocaleString("en-US")}
                           </span>
-                        </button>
+                        </Link>
                       </li>
                       {subcategoryCounts.map((sub) => {
                         const active = selectedSubcategory === sub.name;
                         return (
                           <li key={sub.name}>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedSubcategory(sub.name);
-                                setPage(1);
+                            <Link
+                              href={buildFilterHref({ subcategory: sub.name })}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                applyFilterState({ subcategory: sub.name });
                               }}
                               className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                                 active
@@ -534,7 +697,7 @@ export function ProductsPageView({
                               >
                                 {sub.count.toLocaleString("en-US")}
                               </span>
-                            </button>
+                            </Link>
                           </li>
                         );
                       })}
@@ -563,9 +726,12 @@ export function ProductsPageView({
                     />
                     <ul className="mt-2.5 max-h-56 space-y-1 overflow-y-auto pr-1">
                       <li>
-                        <button
-                          type="button"
-                          onClick={() => handleOemSelect("all")}
+                        <Link
+                          href={buildFilterHref({ oem: "all", condition: "all" })}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            applyFilterState({ oem: "all", condition: "all" });
+                          }}
                           className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                             selectedOem === "all"
                               ? "bg-brand font-semibold text-white"
@@ -582,16 +748,25 @@ export function ProductsPageView({
                           >
                             {scopedOems.length}
                           </span>
-                        </button>
+                        </Link>
                       </li>
                       {visibleOems.map(([oemName, count]) => {
                         const active =
                           selectedOem.toLowerCase() === oemName.toLowerCase();
                         return (
                           <li key={oemName}>
-                            <button
-                              type="button"
-                              onClick={() => handleOemSelect(oemName)}
+                            <Link
+                              href={buildFilterHref({
+                                oem: oemName,
+                                condition: "all",
+                              })}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                applyFilterState({
+                                  oem: oemName,
+                                  condition: "all",
+                                });
+                              }}
                               className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                                 active
                                   ? "bg-brand font-semibold text-white"
@@ -608,7 +783,7 @@ export function ProductsPageView({
                               >
                                 {count.toLocaleString("en-US")}
                               </span>
-                            </button>
+                            </Link>
                           </li>
                         );
                       })}
@@ -623,11 +798,11 @@ export function ProductsPageView({
                   </h3>
                   <ul className="mt-2.5 space-y-1">
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedCondition("all");
-                          setPage(1);
+                      <Link
+                        href={buildFilterHref({ condition: "all" })}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          applyFilterState({ condition: "all" });
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                           selectedCondition === "all"
@@ -647,17 +822,17 @@ export function ProductsPageView({
                             .reduce((acc, [, c]) => acc + c, 0)
                             .toLocaleString("en-US")}
                         </span>
-                      </button>
+                      </Link>
                     </li>
                     {scopedConditions.map(([cond, count]) => {
                       const active = selectedCondition === cond;
                       return (
                         <li key={cond}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedCondition(cond);
-                              setPage(1);
+                          <Link
+                            href={buildFilterHref({ condition: cond })}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              applyFilterState({ condition: cond });
                             }}
                             className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                               active
@@ -673,7 +848,7 @@ export function ProductsPageView({
                             >
                               {count.toLocaleString("en-US")}
                             </span>
-                          </button>
+                          </Link>
                         </li>
                       );
                     })}
@@ -885,14 +1060,26 @@ export function ProductsPageView({
                   </span>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={catalog.page <= 1}
-                      onClick={() => handlePageChange(catalog.page - 1)}
-                      className="cursor-pointer rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand/40 disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      Previous
-                    </button>
+                    {catalog.page <= 1 ? (
+                      <span
+                        aria-disabled="true"
+                        className="cursor-not-allowed rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy opacity-45"
+                      >
+                        Previous
+                      </span>
+                    ) : (
+                      <Link
+                        href={buildFilterHref({ page: catalog.page - 1 })}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          handlePageChange(catalog.page - 1);
+                        }}
+                        rel="prev"
+                        className="cursor-pointer rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand/40"
+                      >
+                        Previous
+                      </Link>
+                    )}
 
                     {pageNumbers.map((entry, idx) =>
                       entry === "dots" ? (
@@ -903,32 +1090,47 @@ export function ProductsPageView({
                           &hellip;
                         </span>
                       ) : (
-                        <button
+                        <Link
                           key={entry}
-                          type="button"
-                          onClick={() => handlePageChange(entry)}
+                          href={buildFilterHref({ page: entry })}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handlePageChange(entry);
+                          }}
                           aria-current={
                             entry === catalog.page ? "page" : undefined
                           }
-                          className={`min-w-8 cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold tabular-nums transition ${
+                          className={`min-w-8 cursor-pointer rounded-lg px-2.5 py-1.5 text-center text-xs font-semibold tabular-nums transition ${
                             entry === catalog.page
                               ? "bg-brand text-white shadow-2xs"
                               : "border border-line bg-white text-navy hover:border-brand/40 hover:text-brand"
                           }`}
                         >
                           {entry.toLocaleString("en-US")}
-                        </button>
+                        </Link>
                       ),
                     )}
 
-                    <button
-                      type="button"
-                      disabled={catalog.page >= catalog.totalPages}
-                      onClick={() => handlePageChange(catalog.page + 1)}
-                      className="cursor-pointer rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand/40 disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      Next
-                    </button>
+                    {catalog.page >= catalog.totalPages ? (
+                      <span
+                        aria-disabled="true"
+                        className="cursor-not-allowed rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy opacity-45"
+                      >
+                        Next
+                      </span>
+                    ) : (
+                      <Link
+                        href={buildFilterHref({ page: catalog.page + 1 })}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          handlePageChange(catalog.page + 1);
+                        }}
+                        rel="next"
+                        className="cursor-pointer rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand/40"
+                      >
+                        Next
+                      </Link>
+                    )}
                   </div>
                 </nav>
               )}

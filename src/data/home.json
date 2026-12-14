@@ -6,7 +6,7 @@
     "email": "sales@turbinx.com",
     "whatsappNumber": "17135550199",
     "ctaLabel": "Request a Quote",
-    "ctaHref": "#quick-rfq"
+    "ctaHref": "mailto:sales@turbinx.com?subject=Request%20a%20Quote"
   },
   "SOCIAL_LINKS": [
     {
@@ -118,7 +118,7 @@
     "ctaLabel": "Explore Who We Are",
     "ctaHref": "/about",
     "secondaryCtaLabel": "Request a Quote",
-    "secondaryCtaHref": "#quick-rfq",
+    "secondaryCtaHref": "mailto:sales@turbinx.com?subject=Request%20a%20Quote",
     "floatingBadge": "DELIVERED WORLDWIDE",
     "precisionCardTitle": "Precision",
     "precisionCardSubtitle": "Material integrity & documentation",
@@ -131,7 +131,7 @@
     "description": "TurbinX supports power generation, oil & gas, aviation MROs, and heavy industrial operators with critical OEM and aftermarket spare parts. Submit a part number, model, or drawing to start your technical quotation.",
     "primaryCta": {
       "label": "Request a Quote",
-      "href": "#quick-rfq"
+      "href": "mailto:sales@turbinx.com?subject=Request%20a%20Quote"
     },
     "secondaryCta": {
       "label": "Explore Categories",
@@ -286,7 +286,7 @@
     "headline": "Need a Turbine or Industrial Part? Let’s Quote It.",
     "description": "Share your OEM part number, engineering drawing, or turbine frame and stage. Our sourcing desk will respond with availability, condition, documentation, and lead time.",
     "ctaLabel": "Request a Quote",
-    "ctaHref": "#quick-rfq",
+    "ctaHref": "mailto:sales@turbinx.com?subject=Request%20a%20Quote",
     "email": "sales@turbinx.com",
     "deskStatus": "Fast Technical RFQ Response · Worldwide Dispatch"
   },
@@ -309,7 +309,7 @@
     {
       "id": "turbine-sections",
       "question": "Which gas turbine sections and part categories do you cover?",
-      "answer": "TurbinX covers heavy-duty and aeroderivative gas turbine sections plus auxiliary plant systems across 9 categories: Turbine Parts, Compressors & Pumps, Valves & Actuators, Automation & Controls, Instrumentation, Electrical & Motors, Mechanical Power Transmission, Seals & Filters, and Piping & Fittings."
+      "answer": "TurbinX covers heavy-duty and aeroderivative gas turbine sections plus auxiliary plant systems across 10 categories: Turbine Parts, Compressor Parts, Valves & Actuators, Automation & Controls, Instrumentation, Electrical & Motors, Mechanical Power Transmission, Seals & Filters, Piping & Fittings, and Aerospace & Defense."
     },
     {
       "id": "international-shipping",

@@ -38,8 +38,7 @@ export function GET() {
     `- [Technical Blog](${SITE_URL}/blog): Authoritative guides on HGPI outage planning, obsolete control spares, aeroderivative packages, and condition QA.`,
     `- [Contact Technical Sourcing Desk](${SITE_URL}/contact): Direct technical RFQ form, BOM submission, and export inquiry desk.`,
     `- [HTML Sitemap](${SITE_URL}/html-sitemap): Complete human-readable directory of routes, categories, brands, and featured parts.`,
-    `- [XML Sitemap Part 1](${SITE_URL}/sitemap/0.xml): Canonical search engine URL index (core pages + first 45,000 products).`,
-    `- [XML Sitemap Part 2](${SITE_URL}/sitemap/1.xml): Canonical search engine URL index (remaining indexed products).`,
+    `- [XML Sitemap Index](${SITE_URL}/sitemap.xml): Canonical search engine URL index referencing the split product sitemaps.`,
     "",
     "## Direct Questions & Answers (Procurement AEO)",
     ...PROCUREMENT_FAQS.flatMap((faq) => [

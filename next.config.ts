@@ -7,6 +7,21 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },
+  async rewrites() {
+    return {
+      // `sitemap.ts` uses `generateSitemaps`, which reserves `/sitemap.xml`
+      // for Next's metadata route and only emits `/sitemap/[id].xml`. Rewrite
+      // the conventional index URL before the filesystem route is evaluated.
+      beforeFiles: [
+        {
+          source: "/sitemap.xml",
+          destination: "/sitemap-index",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       {

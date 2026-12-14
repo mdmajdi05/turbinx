@@ -13,6 +13,11 @@ import {
   buildFaqSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildCategoryMetaDescription,
+  buildProductDisplayName,
+  buildSubcategoryMetaDescription,
+} from "@/lib/productSeo";
 import { resolveCategoryAlias, toSlug } from "@/lib/slugs";
 
 function resolveCategorySlug(rawSlug: string) {
@@ -80,8 +85,8 @@ export async function generateMetadata({
 
   if (resolved.kind === "category") {
     return buildPageMetadata({
-      title: `${resolved.category.title} (${resolved.category.partsCountLabel})`,
-      description: resolved.category.description,
+      title: `${resolved.category.title}: OEM Spare Parts & Components`,
+      description: buildCategoryMetaDescription(resolved.category),
       path: `/category/${resolved.category.slug}`,
       image: resolved.category.image,
       keywords: [
@@ -93,8 +98,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${resolved.subName} Spare Parts`,
-    description: `Browse ${resolved.subName} spare parts catalogued by TurbinX. Request a quote by OEM part number.`,
+    title: `${resolved.subName} Spare Parts & Components`,
+    description: buildSubcategoryMetaDescription(
+      resolved.subName,
+      resolved.parentCategory,
+    ),
     path: `/category/${resolved.canonicalSlug}`,
     image: resolved.parentCategory?.image,
     keywords: [
@@ -151,7 +159,7 @@ async function CategoryContent({
               description: resolved.category.description,
               path: `/category/${resolved.category.slug}`,
               items: initialCatalog.items.map((p) => ({
-                name: `${p.oem} ${p.partNumber} ${p.title}`,
+                name: buildProductDisplayName(p),
                 path: `/products/${p.id}`,
               })),
             }),
@@ -225,7 +233,7 @@ async function CategoryContent({
             description: `Filtered ${resolved.subName} spare parts across our industrial catalogue.`,
             path: `/category/${resolved.canonicalSlug}`,
             items: initialCatalog.items.map((p) => ({
-              name: `${p.oem} ${p.partNumber} ${p.title}`,
+              name: buildProductDisplayName(p),
               path: `/products/${p.id}`,
             })),
           }),

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -145,29 +145,14 @@ export function CatalogEditorialFaqSection({
                       />
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={
-                            prefersReducedMotion
-                              ? { opacity: 1 }
-                              : { opacity: 0, height: 0 }
-                          }
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={
-                            prefersReducedMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, height: 0 }
-                          }
-                          transition={{ duration: 0.22 }}
-                          className="overflow-hidden"
-                        >
-                          <p className="border-t border-line/70 px-5 py-3.5 text-xs leading-relaxed text-body sm:text-sm">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <div
+                      hidden={!isOpen}
+                      className="overflow-hidden"
+                    >
+                      <p className="border-t border-line/70 px-5 py-3.5 text-xs leading-relaxed text-body sm:text-sm">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
                 );
               })}

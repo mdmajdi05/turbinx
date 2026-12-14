@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/common/Footer";
+import { SourcingChatbot } from "@/components/common/SourcingChatbot";
 import { JsonLd } from "@/components/common/JsonLd";
 import { Navbar } from "@/components/common/Navbar";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/schema";
@@ -14,6 +15,7 @@ import {
   ROOT_KEYWORDS,
   SITE_NAME,
   SITE_URL,
+  TWITTER_HANDLE,
 } from "@/lib/seo";
 import "./globals.css";
 
@@ -36,6 +38,11 @@ export const metadata: Metadata = {
   },
   description: ROOT_DESCRIPTION,
   keywords: ROOT_KEYWORDS,
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     title: `${SITE_NAME} | Gas Turbine & Industrial Spare Parts Supply`,
     description: ROOT_DESCRIPTION,
@@ -54,6 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: TWITTER_HANDLE,
+    creator: TWITTER_HANDLE,
     title: `${SITE_NAME} | Gas Turbine & Industrial Spare Parts Supply`,
     description: ROOT_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
@@ -115,6 +124,7 @@ gtag('js', new Date());`,
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <main className="flex-1">{children}</main>
         <Footer />
+        <SourcingChatbot />
       </body>
     </html>
   );

@@ -1,13 +1,26 @@
 import type { BlogPostItem } from "@/types";
 import homeData from "@/data/home.json";
 const { SITE_INFO } = homeData;
+import {
+  buildProductDisplayName,
+  buildProductSchemaDescription,
+} from "@/lib/productSeo";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { toSlug } from "@/lib/slugs";
+import { SOCIAL_LINKS } from "@/lib/social";
 import type { ProductCatalogItem } from "@/types";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const LOGO_URL = `${SITE_URL}/icon.png`;
+// Real, crawlable brand asset (960×174 WebP). The previous `/icon.png` path
+// did not exist and returned 404, which invalidated the Organization logo.
+const LOGO_URL = `${SITE_URL}/images/turbinx-logo.webp`;
+const LOGO_WIDTH = 960;
+const LOGO_HEIGHT = 174;
+
+const ORGANIZATION_SAME_AS = SOCIAL_LINKS.filter(
+  (link) => link.id !== "whatsapp" && /^https?:\/\//i.test(link.href),
+).map((link) => link.href);
 
 const ORG_COUNTRY = process.env.NEXT_PUBLIC_ORG_COUNTRY?.trim() || "IN";
 const ORG_REGION = process.env.NEXT_PUBLIC_ORG_REGION?.trim() || "";
@@ -51,9 +64,12 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     logo: {
       "@type": "ImageObject",
       url: LOGO_URL,
-      width: 192,
-      height: 192,
+      width: LOGO_WIDTH,
+      height: LOGO_HEIGHT,
     },
+    ...(ORGANIZATION_SAME_AS.length > 0
+      ? { sameAs: ORGANIZATION_SAME_AS }
+      : {}),
     address: {
       "@type": "PostalAddress",
       addressCountry: ORG_COUNTRY,
@@ -155,10 +171,6 @@ export function buildCollectionPageSchema({
     inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1"],
-    },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: items.length,
@@ -205,10 +217,6 @@ export function buildBlogPostingSchema(
         ),
       })),
     ],
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", "header p"],
-    },
     image: [toAbsoluteUrl(post.image)],
     datePublished: isoDate,
     dateModified: isoDate,
@@ -224,22 +232,11 @@ export function buildBlogPostingSchema(
       logo: {
         "@type": "ImageObject",
         url: LOGO_URL,
-        width: 192,
-        height: 192,
+        width: LOGO_WIDTH,
+        height: LOGO_HEIGHT,
       },
     },
   };
-}
-
-function mapSchemaItemCondition(condition: string): string {
-  const normalized = condition.toLowerCase();
-  if (normalized.includes("refurbish") || normalized.includes("overhaul")) {
-    return "https://schema.org/RefurbishedCondition";
-  }
-  if (normalized.includes("used") || normalized.includes("surplus")) {
-    return "https://schema.org/UsedCondition";
-  }
-  return "https://schema.org/NewCondition";
 }
 
 export function buildAboutPageSchema(description: string): Record<string, unknown> {
@@ -256,10 +253,6 @@ export function buildAboutPageSchema(description: string): Record<string, unknow
     publisher: { "@id": ORG_ID },
     about: { "@id": ORG_ID },
     mainEntity: { "@id": ORG_ID },
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1"],
-    },
   };
 }
 
@@ -296,16 +289,13 @@ export function buildProductSchema(
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${productUrl}#product`,
-    name: `${product.oem} ${product.partNumber} — ${product.title}`,
+    name: buildProductDisplayName(product),
     mpn: product.partNumber,
     sku: product.id,
-    description: product.summary,
+    description: buildProductSchemaDescription(product),
     category: `${product.category} > ${product.subcategory}`,
     ...(product.image ? { image: [toAbsoluteUrl(product.image)] } : {}),
     url: productUrl,
-    inLanguage: "en-US",
-    isPartOf: { "@id": WEBSITE_ID },
-    itemCondition: mapSchemaItemCondition(product.condition),
     brand: {
       "@type": "Brand",
       name: product.oem,

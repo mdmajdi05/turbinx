@@ -6,7 +6,7 @@ import { BRAND_DIRECTORY_GROUPS, TOTAL_DIRECTORY_BRANDS_COUNT } from "@/lib/cata
 import { PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { FEATURED_PRODUCTS } from "@/lib/products";
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
-import { toSlug } from "@/lib/slugs";
+import { toSlug, CATEGORY_SLUG_ALIASES } from "@/lib/slugs";
 
 const CORE_PAGES = [
   { label: "Home & Quick Part Number RFQ", href: "/" },
@@ -16,12 +16,15 @@ const CORE_PAGES = [
   { label: "About TurbinX", href: "/about" },
   { label: "Engineering & Procurement Blog", href: "/blog" },
   { label: "Contact Technical Sourcing Desk", href: "/contact" },
-  { label: "XML Sitemap (Part 1)", href: "/sitemap/0.xml" },
-  { label: "XML Sitemap (Part 2)", href: "/sitemap/1.xml" },
+  { label: "XML Sitemap Index", href: "/sitemap.xml" },
   { label: "LLM Crawler Guide (llms.txt)", href: "/llms.txt" },
 ] as const;
 
 export function HtmlSitemapView() {
+  const categorySlugs = new Set(
+    PRODUCT_CATEGORIES.map((category) => category.slug),
+  );
+  const seenSubcategorySlugs = new Set<string>();
   return (
     <section className="bg-surface-subtle py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -86,16 +89,30 @@ export function HtmlSitemapView() {
                     </span>
                   </Link>
                   <ul className="mt-2 space-y-1 pl-2 text-xs text-muted">
-                    {category.subcategories.map((sub) => (
-                      <li key={sub}>
-                        <Link
-                          href={`/category/${toSlug(sub)}`}
-                          className="transition hover:text-navy"
-                        >
-                          {sub}
-                        </Link>
-                      </li>
-                    ))}
+                    {category.subcategories.map((sub) => {
+                      const subSlug = toSlug(sub);
+                      if (
+                        seenSubcategorySlugs.has(subSlug) ||
+                        categorySlugs.has(subSlug) ||
+                        Object.prototype.hasOwnProperty.call(
+                          CATEGORY_SLUG_ALIASES,
+                          subSlug,
+                        )
+                      ) {
+                        return null;
+                      }
+                      seenSubcategorySlugs.add(subSlug);
+                      return (
+                        <li key={sub}>
+                          <Link
+                            href={`/category/${subSlug}`}
+                            className="transition hover:text-navy"
+                          >
+                            {sub}
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
@@ -103,7 +120,7 @@ export function HtmlSitemapView() {
           </div>
         </div>
 
-        {/* All 33 OEM Brands */}
+        {/* All OEM Brands */}
         <div className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-2xs">
           <h2 className="border-b border-line pb-3 text-base font-bold text-navy">
             OEM Manufacturers ({TOTAL_DIRECTORY_BRANDS_COUNT})

@@ -2,7 +2,8 @@ import Link from "next/link";
 import homeData from "@/data/home.json";
 const { FOOTER_COLUMNS, SITE_INFO } = homeData;
 import { SOCIAL_LINKS } from "@/lib/social";
-import { MailIcon, SocialIcon, TurbinxBrandLogo } from "./Icons";
+import { MailIcon, SocialIcon } from "./Icons";
+import { TurbinxLogo } from "./Logo";
 
 export function Footer() {
   return (
@@ -12,7 +13,7 @@ export function Footer() {
           {/* Brand Summary */}
           <div>
             <Link href="/" className="group inline-flex items-center">
-              <TurbinxBrandLogo variant="dark" idPrefix="tx-footer" />
+              <TurbinxLogo variant="dark" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
               Precision gas turbine, compressor, automation, and aircraft spare

@@ -47,11 +47,12 @@ export function FaqSection() {
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="border-t border-line/70 px-5 py-3.5 text-xs leading-relaxed text-body">
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  hidden={!isOpen}
+                  className="border-t border-line/70 px-5 py-3.5 text-xs leading-relaxed text-body"
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })}

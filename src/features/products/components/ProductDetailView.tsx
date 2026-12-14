@@ -12,6 +12,11 @@ import {
 } from "@/components/common/Icons";
 import type { CatalogEditorialFaqData } from "@/types";
 import { getProductPageEditorialFaq } from "@/lib/catalog";
+import {
+  buildProductDisplayName,
+  buildProductImageAlt,
+  buildSubcategoryHref,
+} from "@/lib/productSeo";
 import { toSlug } from "@/lib/slugs";
 import type { ProductCatalogItem } from "@/types";
 import { ProductCard } from "./ProductCard";
@@ -34,7 +39,7 @@ export function ProductDetailView({
 
   const brandHref = `/brands/${toSlug(product.oem)}`;
   const categoryHref = `/category/${product.categorySlug}`;
-  const subcategoryHref = `/category/${toSlug(product.subcategory)}`;
+  const subcategoryHref = buildSubcategoryHref(product.subcategory);
 
   function handleQuoteSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -80,7 +85,7 @@ export function ProductDetailView({
                 {product.image ? (
                   <Image
                     src={product.image}
-                    alt={product.imageAlt}
+                    alt={buildProductImageAlt(product)}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
@@ -118,11 +123,20 @@ export function ProductDetailView({
               </div>
 
               <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
-                {product.oem} {product.partNumber} &mdash; {product.title}
+                {buildProductDisplayName(product)}
               </h1>
 
               <p className="mt-3 text-sm leading-relaxed text-body">
                 {product.summary}
+              </p>
+
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                {product.oem} {product.partNumber} is catalogued under{" "}
+                {product.category} / {product.subcategory}. This listing is
+                offered in {product.condition.toLowerCase()} condition with{" "}
+                {product.availability.toLowerCase()} status, and is quoted after
+                technical verification of fitment, revision compatibility, and
+                traceability documents.
               </p>
 
               {/* Spec Table */}

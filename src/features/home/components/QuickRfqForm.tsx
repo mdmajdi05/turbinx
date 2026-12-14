@@ -244,7 +244,7 @@ export function QuickRfqForm() {
             </div>
 
             {/* Dashed Drawing / Parts List Attachment Input */}
-            <div>
+            {/* <div>
               <label
                 htmlFor="rfq-attachment"
                 className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-surface-subtle/60 px-4 py-2.5 text-center text-xs font-medium text-body transition hover:border-brand/60 hover:bg-brand-soft/40 hover:text-navy"
@@ -262,7 +262,7 @@ export function QuickRfqForm() {
                   className="sr-only"
                 />
               </label>
-            </div>
+            </div> */}
 
             <button
               type="submit"

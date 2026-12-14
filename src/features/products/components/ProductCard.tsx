@@ -7,6 +7,7 @@ import {
 } from "@/components/common/Icons";
 import homeData from "@/data/home.json";
 const { SITE_INFO } = homeData;
+import { buildProductImageAlt } from "@/lib/productSeo";
 import { toSlug } from "@/lib/slugs";
 import type { ProductCatalogItem } from "@/types";
 
@@ -50,7 +51,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           {product.image ? (
             <Image
               src={product.image}
-              alt={product.imageAlt}
+              alt={buildProductImageAlt(product)}
               fill
               loading={priority ? "eager" : undefined}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

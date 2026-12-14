@@ -6,6 +6,7 @@ import { DetailPageSkeleton } from "@/components/common/RouteSkeletons";
 import {
   ALL_BRAND_CARDS,
   BRAND_DIRECTORY_GROUPS,
+  COMPANY_BRAND_RECORDS,
 } from "@/lib/catalog";
 import { getBrandPageEditorialFaq } from "@/lib/catalog";
 import { BrandDetailView } from "@/features/brands";
@@ -16,6 +17,10 @@ import {
   buildFaqSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBrandMetaDescription,
+  buildProductDisplayName,
+} from "@/lib/productSeo";
 import { resolveBrandAlias, toSlug } from "@/lib/slugs";
 
 interface ResolvedBrand {
@@ -70,9 +75,15 @@ export async function generateMetadata({
   }
 
   const { brand } = resolved;
+  const record = COMPANY_BRAND_RECORDS.find((item) => item.slug === brand.slug);
   return buildPageMetadata({
-    title: `${brand.name} Spare Parts (${brand.partsCountLabel})`,
-    description: `Explore ${brand.name} spare parts (${brand.partsCountLabel}) under ${brand.groupTitle} from TurbinX. Request a quote by part number.`,
+    title: `${brand.name} Spare Parts & OEM Components`,
+    description: buildBrandMetaDescription({
+      brandName: brand.name,
+      partsCountLabel: brand.partsCountLabel,
+      groupTitle: brand.groupTitle,
+      categories: record?.categories,
+    }),
     path: `/brands/${brand.slug}`,
     keywords: [
       brand.name,
@@ -138,7 +149,7 @@ async function BrandDetailContent({
             description: brandDescription,
             path: `/brands/${brand.slug}`,
             items: brandCatalog.items.map((p) => ({
-              name: `${p.oem} ${p.partNumber} ${p.title}`,
+              name: buildProductDisplayName(p),
               path: `/products/${p.id}`,
             })),
           }),
