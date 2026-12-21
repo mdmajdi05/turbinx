@@ -47,9 +47,28 @@ export function buildProductDisplayName(product: ProductCatalogItem): string {
   return `${oem} ${mpn} — ${title}`;
 }
 
-/** Product page title (the site suffix is appended by buildPageMetadata). */
+/** Product page title (55 chars max so "| TurbinX" keeps total <= 65 chars). */
 export function buildProductMetaTitle(product: ProductCatalogItem): string {
-  return truncateText(buildProductDisplayName(product), 68);
+  return truncateText(buildProductDisplayName(product), 55);
+}
+
+/** Category page title (55 chars max so "| TurbinX" keeps total <= 65 chars). */
+export function buildCategoryMetaTitle(category: ProductCategoryItem): string {
+  const full = `${category.title}: OEM Spare Parts`;
+  return full.length <= 55
+    ? full
+    : truncateText(`${category.title} Spare Parts`, 55);
+}
+
+/** Subcategory page title (55 chars max so "| TurbinX" keeps total <= 65 chars). */
+export function buildSubcategoryMetaTitle(subName: string): string {
+  const full = `${subName} Spare Parts & Components`;
+  return full.length <= 55 ? full : truncateText(`${subName} Spare Parts`, 55);
+}
+
+/** Blog article meta title (55 chars max so "| TurbinX" keeps total <= 65 chars). */
+export function buildBlogMetaTitle(title: string): string {
+  return truncateText(title, 55);
 }
 
 /**

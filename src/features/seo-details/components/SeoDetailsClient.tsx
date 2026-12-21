@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { exportSeoReportToExcel } from "@/features/seo-details/lib/export-seo-excel";
 import type {
   PageType,
   RouteStatus,
@@ -35,6 +36,9 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
   const [pageTypeFilter, setPageTypeFilter] = useState<PageTypeFilter>("All");
   const [expandedPaths, setExpandedPaths] = useState<Record<string, boolean>>({});
   const [sectionFilters, setSectionFilters] = useState<Record<string, string>>({});
+  const [keywordSearch, setKeywordSearch] = useState("");
+  const [keywordPageType, setKeywordPageType] = useState<PageTypeFilter>("All");
+  const [isExporting, setIsExporting] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const filteredRoutes = useMemo(() => {
@@ -49,10 +53,38 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
         route.path.toLowerCase().includes(q) ||
         route.label.toLowerCase().includes(q) ||
         route.title.toLowerCase().includes(q) ||
+        route.keywords.some((k) => k.toLowerCase().includes(q)) ||
         route.schemas.some((s) => s.toLowerCase().includes(q))
       );
     });
   }, [report.routes, searchQuery, statusFilter, pageTypeFilter]);
+
+  const filteredKeywords = useMemo(() => {
+    const q = keywordSearch.trim().toLowerCase();
+    return report.keywords.filter((item) => {
+      if (
+        keywordPageType !== "All" &&
+        !item.pageTypes.includes(keywordPageType)
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.keyword.toLowerCase().includes(q) ||
+        item.sampleRoutes.some((r) => r.toLowerCase().includes(q))
+      );
+    });
+  }, [report.keywords, keywordSearch, keywordPageType]);
+
+  function handleExportExcel() {
+    if (isExporting) return;
+    setIsExporting(true);
+    try {
+      exportSeoReportToExcel(report);
+    } finally {
+      setIsExporting(false);
+    }
+  }
 
   function toggleRow(path: string) {
     setExpandedPaths((prev) => ({ ...prev, [path]: !prev[path] }));
@@ -121,7 +153,7 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
               <div className="rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-right">
                 <p className="text-[9.5px] font-bold uppercase tracking-wider text-muted">
                   Active MetadataBase Origin
@@ -130,6 +162,28 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
                   {report.siteUrl}
                 </p>
               </div>
+              <button
+                type="button"
+                onClick={handleExportExcel}
+                disabled={isExporting}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
+              >
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>{isExporting ? "Exporting..." : "Export to Excel"}</span>
+              </button>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -172,6 +226,12 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
               className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand hover:text-brand"
             >
               5. SEO Issues ({report.issues.length})
+            </a>
+            <a
+              href="#seo-keywords"
+              className="rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-brand hover:text-brand"
+            >
+              6. Keywords ({report.summary.totalUniqueKeywords})
             </a>
           </div>
         </header>
@@ -456,6 +516,23 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
                                 )}
                               </div>
                             </div>
+                            {route.keywords.length > 0 && (
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                                  Meta Keywords ({route.keywords.length})
+                                </p>
+                                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                                  {route.keywords.map((kw) => (
+                                    <span
+                                      key={kw}
+                                      className="rounded border border-line bg-surface-subtle px-2 py-0.5 text-[10.5px] font-medium text-navy"
+                                    >
+                                      {kw}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
                           </div>
                         </div>
 
@@ -633,6 +710,94 @@ export function SeoDetailsClient({ report }: SeoDetailsClientProps) {
                 </div>
               ))
             )}
+          </div>
+        </section>
+
+        {/* 6. Keywords Inventory */}
+        <section id="seo-keywords" className="scroll-mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-navy">
+                6. Website Keywords Inventory ({filteredKeywords.length} of{" "}
+                {report.summary.totalUniqueKeywords} shown)
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                All metadata keywords and section-level target keywords across
+                static pages, categories, subcategories, OEM brands, blog
+                articles, and products.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2.5 rounded-xl border border-line bg-white p-3 sm:flex-row sm:items-center">
+            <input
+              type="search"
+              value={keywordSearch}
+              onChange={(e) => setKeywordSearch(e.target.value)}
+              placeholder="Search any keyword or route path..."
+              className="flex-1 rounded-lg border border-line bg-surface-subtle px-3 py-2 text-xs text-navy placeholder:text-muted focus:border-brand focus:bg-white focus:outline-none"
+            />
+            <select
+              aria-label="Filter keywords by Page Type"
+              value={keywordPageType}
+              onChange={(e) =>
+                setKeywordPageType(e.target.value as PageTypeFilter)
+              }
+              className="rounded-lg border border-line bg-white px-3 py-2 text-xs font-semibold text-navy focus:border-brand focus:outline-none"
+            >
+              <option value="All">Page Type: All</option>
+              <option value="Static">Page Type: Static</option>
+              <option value="Dynamic">Page Type: Dynamic</option>
+              <option value="System / Utility">Page Type: System / Utility</option>
+            </select>
+          </div>
+
+          <div className="mt-3 max-h-[460px] overflow-auto rounded-xl border border-line bg-white">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 border-b border-line bg-surface-subtle text-[10px] font-bold uppercase tracking-wider text-muted">
+                <tr>
+                  <th className="px-4 py-2.5">Keyword</th>
+                  <th className="px-4 py-2.5">Routes</th>
+                  <th className="px-4 py-2.5">Page Types</th>
+                  <th className="px-4 py-2.5">Sample Routes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {filteredKeywords.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="px-4 py-6 text-center text-muted">
+                      No keywords matched your search filter.
+                    </td>
+                  </tr>
+                ) : (
+                  filteredKeywords.map((item) => (
+                    <tr key={item.keyword}>
+                      <td className="px-4 py-2.5 font-semibold text-navy">
+                        {item.keyword}
+                      </td>
+                      <td className="px-4 py-2.5 font-semibold text-brand tabular-nums">
+                        {item.routeCount}
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <div className="flex flex-wrap gap-1">
+                          {item.pageTypes.map((pt) => (
+                            <span
+                              key={pt}
+                              className="rounded border border-line bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-body"
+                            >
+                              {pt}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-muted">
+                        {item.sampleRoutes.join(", ")}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
         </section>
       </div>

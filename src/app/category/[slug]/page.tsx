@@ -15,8 +15,10 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import {
   buildCategoryMetaDescription,
+  buildCategoryMetaTitle,
   buildProductDisplayName,
   buildSubcategoryMetaDescription,
+  buildSubcategoryMetaTitle,
 } from "@/lib/productSeo";
 import { resolveCategoryAlias, toSlug } from "@/lib/slugs";
 
@@ -85,7 +87,7 @@ export async function generateMetadata({
 
   if (resolved.kind === "category") {
     return buildPageMetadata({
-      title: `${resolved.category.title}: OEM Spare Parts & Components`,
+      title: buildCategoryMetaTitle(resolved.category),
       description: buildCategoryMetaDescription(resolved.category),
       path: `/category/${resolved.category.slug}`,
       image: resolved.category.image,
@@ -98,7 +100,7 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: `${resolved.subName} Spare Parts & Components`,
+    title: buildSubcategoryMetaTitle(resolved.subName),
     description: buildSubcategoryMetaDescription(
       resolved.subName,
       resolved.parentCategory,

@@ -8,16 +8,20 @@ import {
 } from "@/lib/catalog";
 import { TOTAL_CATALOG_PRODUCTS } from "@/lib/catalogStats";
 import {
+  buildBlogMetaTitle,
   buildBrandMetaDescription,
   buildCategoryMetaDescription,
+  buildCategoryMetaTitle,
   buildProductMetaDescription,
   buildProductMetaTitle,
   buildSubcategoryMetaDescription,
+  buildSubcategoryMetaTitle,
 } from "@/lib/productSeo";
 import { FEATURED_PRODUCTS } from "@/lib/products";
 import {
   DEFAULT_OG_IMAGE,
   ROOT_DESCRIPTION,
+  ROOT_KEYWORDS,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -31,6 +35,7 @@ import {
   type PageTemplateKey,
 } from "@/features/seo-details/lib/collect-section-seo";
 import type {
+  KeywordSummary,
   PageType,
   RouteSeoDetail,
   RouteStatus,
@@ -62,6 +67,7 @@ function buildRouteAudit({
   description,
   ogImage = DEFAULT_OG_IMAGE,
   robots = "index, follow",
+  keywords = [],
   schemas,
   inSitemap,
   templateKey,
@@ -75,6 +81,7 @@ function buildRouteAudit({
   description: string;
   ogImage?: string;
   robots?: string;
+  keywords?: string[];
   schemas: string[];
   inSitemap: boolean | "N/A";
   templateKey: PageTemplateKey;
@@ -133,6 +140,10 @@ function buildRouteAudit({
     status = "Warning";
   }
 
+  const dedupedKeywords = Array.from(
+    new Set(keywords.map((k) => k.trim()).filter(Boolean)),
+  );
+
   return {
     path,
     label,
@@ -147,6 +158,7 @@ function buildRouteAudit({
     ogTitle: fullTitle,
     ogDescription: description,
     ogImage: resolvedOgImage,
+    keywords: dedupedKeywords,
     schemas,
     inSitemap,
     status,
@@ -163,10 +175,12 @@ export function collectSeoDetails(): SeoAuditReport {
     buildRouteAudit({
       path: "/",
       label: "Home",
+      sourceFile: "src/app/page.tsx",
       pageType: "Static",
       rawTitle: "TurbinX | Gas Turbine & Industrial Spare Parts Supply",
       absoluteTitle: true,
       description: ROOT_DESCRIPTION,
+      keywords: ROOT_KEYWORDS,
       schemas: ["Organization", "WebSite", "BreadcrumbList", "FAQPage"],
       inSitemap: true,
       templateKey: "home",
@@ -177,6 +191,14 @@ export function collectSeoDetails(): SeoAuditReport {
       pageType: "Static",
       rawTitle: "Products Catalogue",
       description: `Explore ${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} verified gas turbine parts, compressors, valves, automation controls, instrumentation, and MRO hardware across ${PRODUCT_CATEGORIES.length} categories from TurbinX.`,
+      keywords: [
+        "industrial spare parts catalogue",
+        "gas turbine spare parts list",
+        "GE gas turbine components",
+        "ABB control modules",
+        "Bently Nevada 3500",
+        "request OEM part quote",
+      ],
       schemas: [
         "Organization",
         "WebSite",
@@ -194,6 +216,13 @@ export function collectSeoDetails(): SeoAuditReport {
       pageType: "Static",
       rawTitle: "System Categories",
       description: `Browse all ${PRODUCT_CATEGORIES.length} TurbinX industrial system categories (${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} indexed parts) including turbine parts, compressors, valves, automation controls, and instrumentation.`,
+      keywords: [
+        "turbine parts categories",
+        "compressor and pump spares",
+        "industrial valves and actuators",
+        "automation and control modules",
+        "industrial instrumentation probes",
+      ],
       schemas: [
         "Organization",
         "WebSite",
@@ -211,6 +240,14 @@ export function collectSeoDetails(): SeoAuditReport {
       pageType: "Static",
       rawTitle: "Brands & OEM Manufacturers",
       description: `Browse ${TOTAL_DIRECTORY_BRANDS_COUNT} industrial OEM manufacturers supported by TurbinX including GE, Pratt & Whitney, Siemens, ABB, Honeywell, Flender, Woodward, and Atlas Copco.`,
+      keywords: [
+        "GE gas turbine OEM parts",
+        "Pratt and Whitney turbine spares",
+        "Siemens engine assemblies",
+        "ABB automation parts",
+        "Flender gearboxes",
+        "Woodward actuators",
+      ],
       schemas: [
         "Organization",
         "WebSite",
@@ -228,6 +265,12 @@ export function collectSeoDetails(): SeoAuditReport {
       pageType: "Static",
       rawTitle: "About Us",
       description: `Learn who we are, what we stand for, why plant operators choose TurbinX, and our verified industrial supply results across ${TOTAL_CATALOG_PRODUCTS.toLocaleString("en-US")} indexed spare parts.`,
+      keywords: [
+        "about TurbinX",
+        "gas turbine spare parts supplier",
+        "industrial MRO procurement partner",
+        "verified OEM traceability",
+      ],
       schemas: [
         "Organization",
         "WebSite",
@@ -245,6 +288,12 @@ export function collectSeoDetails(): SeoAuditReport {
       rawTitle: "Contact Us & Technical RFQ Desk",
       description:
         "Submit gas turbine, compressor, automation control, or MRO spare-part inquiries directly to TurbinX at sales@turbinx.com for availability and export lead times.",
+      keywords: [
+        "TurbinX contact",
+        "request gas turbine quote",
+        "industrial RFQ desk",
+        "obsolete turbine control inquiry",
+      ],
       schemas: ["Organization", "WebSite", "BreadcrumbList", "ContactPage"],
       inSitemap: true,
       templateKey: "contact",
@@ -256,6 +305,13 @@ export function collectSeoDetails(): SeoAuditReport {
       rawTitle: "Engineering & Procurement Blog",
       description:
         "Technical guides on gas turbine HGPI planning, Speedtronic & Bently Nevada obsolescence sourcing, condition grading, and industrial MRO procurement.",
+      keywords: [
+        "gas turbine maintenance blog",
+        "HGPI spare parts checklist",
+        "Speedtronic Mark VI obsolete parts",
+        "Bently Nevada 3500 procurement",
+        "LM2500 MRO guide",
+      ],
       schemas: [
         "Organization",
         "WebSite",
@@ -273,6 +329,11 @@ export function collectSeoDetails(): SeoAuditReport {
       rawTitle: "HTML Sitemap",
       description:
         "Browse the complete TurbinX site directory covering all system categories, OEM brands, indexed spare parts, and technical guides.",
+      keywords: [
+        "TurbinX sitemap",
+        "industrial spare parts directory",
+        "gas turbine parts index",
+      ],
       schemas: ["Organization", "WebSite", "BreadcrumbList"],
       inSitemap: true,
       templateKey: "html-sitemap",
@@ -285,10 +346,16 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/category/${category.slug}`,
         label: `Category: ${category.title}`,
+        sourceFile: "src/app/category/[slug]/page.tsx",
         pageType: "Dynamic",
-        rawTitle: `${category.title}: OEM Spare Parts & Components`,
+        rawTitle: buildCategoryMetaTitle(category),
         description: buildCategoryMetaDescription(category),
         ogImage: category.image,
+        keywords: [
+          category.title,
+          ...category.keywords,
+          ...category.featuredBrands,
+        ],
         schemas: [
           "Organization",
           "WebSite",
@@ -321,10 +388,16 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/category/${subSlug}`,
         label: `Subcategory: ${subName}`,
+        sourceFile: "src/app/category/[slug]/page.tsx",
         pageType: "Dynamic",
-        rawTitle: `${subName} Spare Parts & Components`,
+        rawTitle: buildSubcategoryMetaTitle(subName),
         description: buildSubcategoryMetaDescription(subName, scopedParent),
         ogImage: scopedParent?.image ?? DEFAULT_OG_IMAGE,
+        keywords: [
+          subName,
+          `${subName} spare parts`,
+          ...(scopedParent ? [scopedParent.title] : []),
+        ],
         schemas: [
           "Organization",
           "WebSite",
@@ -346,6 +419,7 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/brands/${brand.id}`,
         label: `Brand: ${brand.name}`,
+        sourceFile: "src/app/brands/[slug]/page.tsx",
         pageType: "Dynamic",
         rawTitle: `${brand.name} Spare Parts & OEM Components`,
         description: buildBrandMetaDescription({
@@ -354,6 +428,12 @@ export function collectSeoDetails(): SeoAuditReport {
           groupTitle: brand.categoryLabel,
           categories: record?.categories,
         }),
+        keywords: [
+          brand.name,
+          `${brand.name} spare parts`,
+          `${brand.name} OEM parts`,
+          brand.categoryLabel,
+        ],
         schemas: [
           "Organization",
           "WebSite",
@@ -374,10 +454,16 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/blog/${post.slug}`,
         label: `Article: ${post.title}`,
+        sourceFile: "src/app/blog/[slug]/page.tsx",
         pageType: "Dynamic",
-        rawTitle: post.title,
+        rawTitle: buildBlogMetaTitle(post.title),
         description: post.excerpt,
         ogImage: post.image,
+        keywords: [
+          post.category,
+          ...post.referencedMpns.map((m) => m.label),
+          "gas turbine procurement guide",
+        ],
         schemas: ["Organization", "WebSite", "BreadcrumbList", "BlogPosting"],
         inSitemap: true,
         templateKey: "blog-detail",
@@ -391,10 +477,19 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/products/${product.id}`,
         label: `Product: ${product.oem} ${product.partNumber}`,
+        sourceFile: "src/app/products/[slug]/page.tsx",
         pageType: "Dynamic",
         rawTitle: buildProductMetaTitle(product),
         description: buildProductMetaDescription(product),
         ogImage: product.image ?? DEFAULT_OG_IMAGE,
+        keywords: [
+          product.partNumber,
+          `${product.oem} ${product.partNumber}`,
+          product.title,
+          product.category,
+          product.subcategory,
+          `${product.oem} spare parts`,
+        ],
         schemas: [
           "Organization",
           "WebSite",
@@ -427,7 +522,7 @@ export function collectSeoDetails(): SeoAuditReport {
       label: "Internal SEO Audit Dashboard",
       pageType: "System / Utility",
       rawTitle: "Internal SEO Audit Dashboard",
-      description: "Password-protected technical SEO audit dashboard for TurbinX.",
+      description: "Password-protected internal SEO audit dashboard for TurbinX.",
       robots: "noindex, nofollow",
       schemas: ["Organization", "WebSite"],
       inSitemap: "N/A",
@@ -436,6 +531,7 @@ export function collectSeoDetails(): SeoAuditReport {
     buildRouteAudit({
       path: "/robots.txt",
       label: "Robots Directive File",
+      sourceFile: "src/app/robots.ts",
       pageType: "System / Utility",
       rawTitle: "robots.txt",
       absoluteTitle: true,
@@ -449,6 +545,7 @@ export function collectSeoDetails(): SeoAuditReport {
     buildRouteAudit({
       path: "/sitemap.xml",
       label: "XML Sitemap Index",
+      sourceFile: "src/app/sitemap-index/route.ts",
       pageType: "System / Utility",
       rawTitle: "sitemap.xml",
       absoluteTitle: true,
@@ -462,6 +559,7 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/sitemap/${id}.xml`,
         label: `Child XML Sitemap #${id}`,
+        sourceFile: "src/app/sitemap.ts",
         pageType: "System / Utility",
         rawTitle: `sitemap/${id}.xml`,
         absoluteTitle: true,
@@ -478,6 +576,7 @@ export function collectSeoDetails(): SeoAuditReport {
     buildRouteAudit({
       path: "/llms.txt",
       label: "LLM Crawler Guide",
+      sourceFile: "src/app/llms.txt/route.ts",
       pageType: "System / Utility",
       rawTitle: "llms.txt",
       absoluteTitle: true,
@@ -491,6 +590,7 @@ export function collectSeoDetails(): SeoAuditReport {
     buildRouteAudit({
       path: "/api/products",
       label: "Products Filter JSON API",
+      sourceFile: "src/app/api/products/route.ts",
       pageType: "System / Utility",
       rawTitle: "/api/products",
       absoluteTitle: true,
@@ -502,6 +602,45 @@ export function collectSeoDetails(): SeoAuditReport {
       templateKey: "system",
     }),
   );
+
+  // Build Consolidated Keywords Inventory (route metadata keywords + section target keywords)
+  const keywordMap = new Map<
+    string,
+    {
+      display: string;
+      routes: Set<string>;
+      pageTypes: Set<PageType>;
+    }
+  >();
+
+  for (const route of routes) {
+    const combined = [
+      ...route.keywords,
+      ...route.sections.flatMap((s) => s.targetKeywords),
+    ];
+    for (const rawKw of combined) {
+      const cleaned = rawKw.trim();
+      if (!cleaned) continue;
+      const key = cleaned.toLowerCase();
+      const entry = keywordMap.get(key) ?? {
+        display: cleaned,
+        routes: new Set<string>(),
+        pageTypes: new Set<PageType>(),
+      };
+      entry.routes.add(route.path);
+      entry.pageTypes.add(route.pageType);
+      keywordMap.set(key, entry);
+    }
+  }
+
+  const keywords: KeywordSummary[] = Array.from(keywordMap.values())
+    .map((item) => ({
+      keyword: item.display,
+      routeCount: item.routes.size,
+      pageTypes: Array.from(item.pageTypes),
+      sampleRoutes: Array.from(item.routes).slice(0, 6),
+    }))
+    .sort((a, b) => b.routeCount - a.routeCount || a.keyword.localeCompare(b.keyword));
 
   // Build Schema Summary
   const schemaMap = new Map<string, { count: number; routes: string[] }>();
@@ -625,8 +764,10 @@ export function collectSeoDetails(): SeoAuditReport {
       totalBrands: TOTAL_DIRECTORY_BRANDS_COUNT,
       totalBlogPosts: BLOG_POSTS.length,
       totalUniqueSchemas: schemas.length,
+      totalUniqueKeywords: keywords.length,
     },
     routes,
+    keywords,
     schemas,
     technicalChecks,
     issues,

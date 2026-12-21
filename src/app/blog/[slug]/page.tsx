@@ -8,6 +8,7 @@ const { BLOG_POSTS } = blogData;
 import { BlogDetailView } from "@/features/blog";
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildBlogMetaTitle } from "@/lib/productSeo";
 import { toSlug } from "@/lib/slugs";
 
 function findCanonicalBlogPost(rawSlug: string) {
@@ -51,7 +52,7 @@ export async function generateMetadata({
     : parsedDate.toISOString();
 
   return buildPageMetadata({
-    title: post.title,
+    title: buildBlogMetaTitle(post.title),
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.image,

@@ -57,11 +57,19 @@ export interface RouteSeoDetail {
   ogTitle: string;
   ogDescription: string;
   ogImage: string;
+  keywords: string[];
   schemas: string[];
   inSitemap: boolean | "N/A";
   status: RouteStatus;
   warnings: string[];
   sections: SectionSeoDetail[];
+}
+
+export interface KeywordSummary {
+  keyword: string;
+  routeCount: number;
+  pageTypes: PageType[];
+  sampleRoutes: string[];
 }
 
 export interface SchemaUsageSummary {
@@ -98,8 +106,10 @@ export interface SeoAuditReport {
     totalBrands: number;
     totalBlogPosts: number;
     totalUniqueSchemas: number;
+    totalUniqueKeywords: number;
   };
   routes: RouteSeoDetail[];
+  keywords: KeywordSummary[];
   schemas: SchemaUsageSummary[];
   technicalChecks: TechnicalSeoCheck[];
   issues: SeoIssueItem[];
