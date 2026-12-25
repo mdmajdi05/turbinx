@@ -536,7 +536,7 @@ export function collectSeoDetails(): SeoAuditReport {
       rawTitle: "robots.txt",
       absoluteTitle: true,
       description:
-        "Crawler rules allowing /, disallowing /api/ and /seo-details, and declaring /sitemap.xml.",
+        "Crawler rules allowing /, disallowing /api/, and declaring /sitemap.xml.",
       robots: "noindex, nofollow",
       schemas: [],
       inSitemap: "N/A",
@@ -684,7 +684,7 @@ export function collectSeoDetails(): SeoAuditReport {
       id: "robots-next",
       label: "robots.txt Render Resources",
       status: "Pass",
-      detail: "/_next/ CSS & JS bundles are crawlable; only /api/ and /seo-details are disallowed.",
+      detail: "/_next/ CSS & JS bundles are crawlable; only /api/ is disallowed and /seo-details uses noindex, nofollow.",
     },
     {
       id: "sitemap-split",
