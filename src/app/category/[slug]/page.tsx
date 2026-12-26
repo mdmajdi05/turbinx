@@ -58,14 +58,8 @@ function resolveCategorySlug(rawSlug: string) {
   return null;
 }
 
-export function generateStaticParams() {
-  const categorySlugs = PRODUCT_CATEGORIES.map((category) => category.slug);
-  const subSlugs = PRODUCT_CATEGORIES.flatMap((category) =>
-    category.subcategories.map((sub) => toSlug(sub)),
-  );
-  const uniqueSlugs = Array.from(new Set([...categorySlugs, ...subSlugs]));
-  return uniqueSlugs.map((slug) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata({
   params,

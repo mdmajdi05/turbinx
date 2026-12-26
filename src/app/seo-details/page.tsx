@@ -9,6 +9,9 @@ import {
   isSeoAuthenticated,
 } from "@/features/seo-details";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Internal SEO Audit Dashboard",
   description: "Password-protected internal SEO audit dashboard for TurbinX.",

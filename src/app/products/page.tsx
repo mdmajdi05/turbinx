@@ -33,6 +33,9 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function ProductsPage() {
   const initialCatalog = queryCatalogProducts({ pageSize: 24 });
 

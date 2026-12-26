@@ -3,6 +3,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CatalogEditorialFaqSection } from "@/components/common/CatalogEditorialFaqSection";
 import {
   ArrowRightIcon,
@@ -102,9 +103,55 @@ export function ProductsPageView({
   const [page, setPage] = useState(initialCatalog.page || 1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const [catalog, setCatalog] = useState<CatalogQueryResult>(initialCatalog);
-  const [isLoading, setIsLoading] = useState(false);
-  const isInitialMountRef = useRef(true);
+  const pageSize = initialCatalog.pageSize || 24;
+  const matchesInitialProps =
+    selectedCategory === initialCategorySlug &&
+    selectedSubcategory === initialSubcategory &&
+    selectedOem === initialOem &&
+    selectedCondition === "all" &&
+    sortBy === "default" &&
+    page === 1 &&
+    debouncedQuery === "";
+
+  const { data: queryCatalog, isFetching } = useQuery<CatalogQueryResult>({
+    queryKey: [
+      "catalog-products",
+      {
+        category: selectedCategory,
+        subcategory: selectedSubcategory,
+        oem: selectedOem,
+        condition: selectedCondition,
+        q: debouncedQuery,
+        sort: sortBy,
+        page,
+        pageSize,
+      },
+    ],
+    queryFn: async ({ signal }) => {
+      const params = new URLSearchParams({
+        category: selectedCategory,
+        subcategory: selectedSubcategory,
+        oem: selectedOem,
+        condition: selectedCondition,
+        q: debouncedQuery,
+        sort: sortBy,
+        page: String(page),
+        pageSize: String(pageSize),
+      });
+      const res = await fetch(`/api/products?${params.toString()}`, { signal });
+      if (!res.ok) {
+        throw new Error(`Failed to load products (${res.status})`);
+      }
+      return (await res.json()) as CatalogQueryResult;
+    },
+    initialData: matchesInitialProps ? initialCatalog : undefined,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+  });
+
+  const catalog = queryCatalog ?? initialCatalog;
+  const isLoading = isFetching;
 
   const syncFromSearchParams = useCallback(
     (params: URLSearchParams) => {
@@ -157,61 +204,6 @@ export function ProductsPageView({
     }, 200);
     return () => clearTimeout(timer);
   }, [query]);
-
-  useEffect(() => {
-    const matchesInitialProps =
-      selectedCategory === initialCategorySlug &&
-      selectedSubcategory === initialSubcategory &&
-      selectedOem === initialOem &&
-      selectedCondition === "all" &&
-      sortBy === "default" &&
-      page === 1 &&
-      debouncedQuery === "";
-
-    if (isInitialMountRef.current) {
-      isInitialMountRef.current = false;
-      if (matchesInitialProps) return;
-    }
-
-    const controller = new AbortController();
-    const params = new URLSearchParams({
-      category: selectedCategory,
-      subcategory: selectedSubcategory,
-      oem: selectedOem,
-      condition: selectedCondition,
-      q: debouncedQuery,
-      sort: sortBy,
-      page: String(page),
-      pageSize: String(initialCatalog.pageSize || 24),
-    });
-
-    setIsLoading(true);
-    fetch(`/api/products?${params.toString()}`, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
-      .then((data: CatalogQueryResult) => {
-        setCatalog(data);
-        setIsLoading(false);
-      })
-      .catch((err) => {
-        if (err?.name !== "AbortError") {
-          setIsLoading(false);
-        }
-      });
-
-    return () => controller.abort();
-  }, [
-    selectedCategory,
-    selectedSubcategory,
-    selectedOem,
-    selectedCondition,
-    debouncedQuery,
-    sortBy,
-    page,
-    initialCategorySlug,
-    initialSubcategory,
-    initialOem,
-    initialCatalog.pageSize,
-  ]);
 
   const activeCategoryObj = useMemo(
     () => PRODUCT_CATEGORIES.find((c) => c.slug === selectedCategory) ?? null,

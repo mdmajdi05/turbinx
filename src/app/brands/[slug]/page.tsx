@@ -52,11 +52,8 @@ function findCanonicalBrand(rawSlug: string) {
   return null;
 }
 
-export function generateStaticParams() {
-  return ALL_BRANDS.map((brand) => ({
-    slug: brand.slug,
-  }));
-}
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata({
   params,

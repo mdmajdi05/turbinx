@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },
@@ -24,6 +22,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.turbinx.com",
+          },
+        ],
+        destination: "https://turbinx.com/:path*",
+        permanent: true,
+      },
       {
         source: "/categories/:slug",
         destination: "/category/:slug",

@@ -559,7 +559,7 @@ export function collectSeoDetails(): SeoAuditReport {
       buildRouteAudit({
         path: `/sitemap/${id}.xml`,
         label: `Child XML Sitemap #${id}`,
-        sourceFile: "src/app/sitemap.ts",
+        sourceFile: "src/app/sitemap/[id]/route.ts",
         pageType: "System / Utility",
         rawTitle: `sitemap/${id}.xml`,
         absoluteTitle: true,

@@ -1,12 +1,11 @@
 import { SITE_URL } from "@/lib/seo";
 import { SITEMAP_LAST_MODIFIED, getSitemapIds } from "@/lib/sitemapConfig";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
- * Conventional sitemap index.
- *
- * Next.js `generateSitemaps` emits the individual files at
- * `/sitemap/[id].xml` and reserves `/sitemap.xml` for its metadata route, so
- * the index is served here and rewritten from `/sitemap.xml` in next.config.ts.
+ * Dynamic XML sitemap index (rewritten from `/sitemap.xml` in next.config.ts).
  */
 export function GET() {
   const lastmod = SITEMAP_LAST_MODIFIED.toISOString();
@@ -28,7 +27,7 @@ ${sitemaps}
   return new Response(body, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
     },
   });
 }

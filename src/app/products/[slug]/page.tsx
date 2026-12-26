@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/common/JsonLd";
 import { DetailPageSkeleton } from "@/components/common/RouteSkeletons";
 import { getProductPageEditorialFaq } from "@/lib/catalog";
 import {
-  FEATURED_PRODUCTS,
   getProductBySlug,
   getRelatedProducts,
 } from "@/lib/products";
@@ -22,11 +21,8 @@ import {
   buildSubcategoryHref,
 } from "@/lib/productSeo";
 
-export function generateStaticParams() {
-  return FEATURED_PRODUCTS.map((product) => ({
-    slug: product.id,
-  }));
-}
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function generateMetadata({
   params,

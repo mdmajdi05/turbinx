@@ -1,6 +1,4 @@
-import type { MetadataRoute } from "next";
 import blogData from "@/data/blog.json";
-const { BLOG_POSTS } = blogData;
 import { ALL_BRAND_CARDS, PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { getAllProducts } from "@/lib/products";
 import { SITE_URL } from "@/lib/seo";
@@ -11,21 +9,49 @@ import {
   getUniqueSubcategorySlugs,
 } from "@/lib/sitemapConfig";
 
-export async function generateSitemaps() {
-  return getSitemapIds();
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const { BLOG_POSTS } = blogData;
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
-export default async function sitemap({
-  id,
-}: {
-  id: Promise<string>;
-}): Promise<MetadataRoute.Sitemap> {
-  const resolvedId = Number.parseInt(await id, 10) || 0;
-  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+interface SitemapUrlEntry {
+  url: string;
+  lastModified?: Date;
+  changeFrequency: string;
+  priority: number;
+}
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const { id: rawParam } = await context.params;
+  const cleaned = rawParam.replace(/\.xml$/i, "");
+  const resolvedId = Number.parseInt(cleaned, 10);
+
+  const validIds = getSitemapIds().map((entry) => entry.id);
+  if (
+    !/^\d+$/.test(cleaned) ||
+    Number.isNaN(resolvedId) ||
+    !validIds.includes(resolvedId)
+  ) {
+    return new Response("Sitemap not found", { status: 404 });
+  }
+
+  const entries = new Map<string, SitemapUrlEntry>();
 
   function addEntry(
     path: string,
-    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+    changeFrequency: string,
     priority: number,
     lastModified?: Date,
   ) {
@@ -81,5 +107,29 @@ export default async function sitemap({
     addEntry(`/products/${product.id}`, "weekly", 0.7);
   }
 
-  return Array.from(entries.values());
+  const urlNodes = Array.from(entries.values())
+    .map((item) => {
+      const lastModTag = item.lastModified
+        ? `\n    <lastmod>${item.lastModified.toISOString()}</lastmod>`
+        : "";
+      return `  <url>
+    <loc>${escapeXml(item.url)}</loc>${lastModTag}
+    <changefreq>${item.changeFrequency}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`;
+    })
+    .join("\n");
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlNodes}
+</urlset>
+`;
+
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+    },
+  });
 }

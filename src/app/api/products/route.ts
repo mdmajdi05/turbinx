@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { queryCatalogProducts } from "@/lib/products";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
 
@@ -34,7 +37,7 @@ export function GET(request: NextRequest) {
 
   return NextResponse.json(result, {
     headers: {
-      "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
     },
   });
 }

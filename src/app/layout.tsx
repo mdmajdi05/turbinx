@@ -5,6 +5,7 @@ import { Footer } from "@/components/common/Footer";
 import { SourcingChatbot } from "@/components/common/SourcingChatbot";
 import { JsonLd } from "@/components/common/JsonLd";
 import { Navbar } from "@/components/common/Navbar";
+import { QueryProvider } from "@/components/common/QueryProvider";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/schema";
 import {
   BING_SITE_VERIFICATION,
@@ -122,7 +123,9 @@ gtag('js', new Date());`,
         ) : null}
         <Navbar />
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
-        <main className="flex-1">{children}</main>
+        <QueryProvider>
+          <main className="flex-1">{children}</main>
+        </QueryProvider>
         <Footer />
         <SourcingChatbot />
       </body>
