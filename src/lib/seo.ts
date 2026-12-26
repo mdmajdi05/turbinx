@@ -5,7 +5,9 @@ export const DEFAULT_SITE_URL = "https://turbinx.com";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
-).replace(/\/+$/, "");
+)
+  .replace(/\/+$/, "")
+  .replace(/^(https?:\/\/)www\.(turbinx\.com)/i, "$1$2");
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-TFL9VH5Q";
 export const GOOGLE_SITE_VERIFICATION =
@@ -61,18 +63,23 @@ export function buildPageMetadata({
   const fullTitle =
     absoluteTitle || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const ogImage = image || DEFAULT_OG_IMAGE;
+  const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
-    alternates: {
-      canonical: path,
-    },
+    ...(!noIndex
+      ? {
+          alternates: {
+            canonical: canonicalUrl,
+          },
+        }
+      : {}),
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url: canonicalUrl,
       siteName: SITE_NAME,
       locale: "en_US",
       type,
